@@ -33,7 +33,7 @@
   {:doc "Read-only: nginx, ufw, certificate and what the site answers"
    :task (do (remote "systemctl is-active nginx; ufw status | head -6; ls /etc/letsencrypt/live 2>/dev/null || echo 'no certificates yet'")
              (doseq [u ["http://a11n.net/" "https://a11n.net/"]]
-               (let [r (sh "curl" "-s" "-o" "/dev/null" "-m" "10" "-w" "%{http_code}" u)]
+               (let [r (sh "env" "-u" "HTTPS_PROXY" "-u" "https_proxy" "-u" "HTTP_PROXY" "-u" "http_proxy" "curl" "-s" "-o" "/dev/null" "-m" "10" "-w" "%{http_code}" u)]
                  (println u "->" (if (str/blank? (:out r)) "no answer" (:out r))))))}
 
   provision
