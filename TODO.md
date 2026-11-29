@@ -21,5 +21,5 @@ roughly in this order. Tick each one off here when it's done, and commit the cha
       `arch2kx.pages.dev` redirect to a11n.net:
       [docs/migration-from-cloudflare.md](docs/migration-from-cloudflare.md#retiring-arch2kxpagesdev).
       Then drop `https://arch2kx.pages.dev` from `ALLOWED_ORIGINS`.
-- [ ] **Pick a license for this repo.** The old site's code is AGPL-3.0, and its `LICENSE` is only
-      in `reference/arch2kx-site/` right now. Decide whether it also goes at the repo root.
+- [x] **Pick a license for this repo.** AGPL-3.0, the same as the old site. `LICENSE` at the root
+      is the old repo's file, unchanged.

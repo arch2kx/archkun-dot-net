@@ -220,3 +220,10 @@ bb provision && bb deploy && bb tls
   but check `git status` before you commit.
 - If you change something on the server by hand, add it to a task in `bb.edn`, or it will be
   lost the next time the server is rebuilt.
+
+## License
+
+[GNU Affero General Public License v3.0](LICENSE), carried over from the old
+[arch2kx-site](https://github.com/arch2kx/arch2kx-site) repo. In short, anyone may use, change
+and share this code, but if they run a changed copy as a public website they have to publish
+their changes under the same license.

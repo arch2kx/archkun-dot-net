@@ -29,7 +29,8 @@ From the snapshot, the working copies went here:
 | `package.json`, `package-lock.json`, `tsconfig.json` | repo root | `tsconfig.json` now builds `site/js/*.ts` |
 | `scripts/preload-images.mjs` | `scripts/` | reads and writes `site/index.html` |
 | `supabase/` | `supabase/` | new domains in the `ALLOWED_ORIGINS` fallback |
-| `.nojekyll`, `mockup/`, `.impeccable/`, `.github/`, `LICENSE`, `README.md` | only in `reference/` | not needed to serve the site |
+| `LICENSE` (AGPL-3.0) | repo root | no, it covers the whole repo now |
+| `.nojekyll`, `mockup/`, `.impeccable/`, `.github/`, `README.md` | only in `reference/` | not needed to serve the site |
 
 ## What had to change, and why
 
