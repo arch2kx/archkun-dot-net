@@ -31,21 +31,83 @@ The droplet and its DNS records were created with `bb provision:droplet` from
 
 ## Getting started
 
-You need [babashka](https://babashka.org) (`brew install borkdude/brew/babashka`) and an ssh
-key that's been added to the box. Ask the repo owner to add yours: send them the contents of your
-`~/.ssh/id_ed25519.pub` (run `ssh-keygen -t ed25519` first if you don't have one).
+You need an ssh key the box already trusts. Right now that's `id_ed25519_max` (and the owner's
+own key). If you have a different key, send the owner the contents of your `.pub` file and
+they'll add it.
 
-Then add this to `~/.ssh/config` so `ssh a11n` and the tasks know where to go:
+These steps are for macOS or Linux. On Windows, use the same commands in PowerShell (OpenSSH is
+built in), with `~/.ssh` meaning `C:\Users\<you>\.ssh`; skip the `chmod` line.
+
+### 1. Put the key in place
+
+Both halves go in `~/.ssh/`: `id_ed25519_max` (private, never share it) and
+`id_ed25519_max.pub`. ssh refuses a private key that other users can read, so lock it down:
+
+```sh
+chmod 700 ~/.ssh
+chmod 600 ~/.ssh/id_ed25519_max
+chmod 644 ~/.ssh/id_ed25519_max.pub
+```
+
+### 2. Tell ssh about the box
+
+Add this to `~/.ssh/config` (create the file if it doesn't exist):
 
 ```
 Host a11n
   HostName a11n.net
   User root
-  IdentityFile ~/.ssh/id_ed25519
+  IdentityFile ~/.ssh/id_ed25519_max
   IdentitiesOnly yes
 ```
 
-Check it works with `bb status`.
+`IdentitiesOnly yes` matters. Without it ssh offers every key it can find, and the server can
+hang up with "Too many authentication failures" before it ever gets to the right one.
+
+### 3. Connect
+
+```sh
+ssh a11n
+```
+
+The first time, ssh asks whether to trust the server. Check that the fingerprint it prints is
+exactly this, then type `yes`:
+
+```
+ED25519 key fingerprint is SHA256:l8VuensR5dE9CJGg1ExKrUoMb/BWUzXRwZr64a6yhHo
+```
+
+If it shows anything else, type `no` and tell the owner. You should land at a
+`root@a11n:~#` prompt; `exit` leaves.
+
+### If it doesn't work
+
+| What you see | What to do |
+|---|---|
+| `Could not resolve hostname a11n.net` | Your network hasn't picked up the DNS yet. Change `HostName` to `168.144.163.76` for now |
+| `Permission denied (publickey)` | Run `ssh -v a11n` and look for `Offering public key: ... id_ed25519_max`. If it's not there, check the `IdentityFile` path |
+| `UNPROTECTED PRIVATE KEY FILE!` | Run the `chmod 600` line from step 1 |
+| `Too many authentication failures` | Add the `IdentitiesOnly yes` line |
+| `Connection timed out` | Some school or public Wi-Fi blocks ssh. Try another network or a phone hotspot |
+
+### 4. Get the repo and the tools
+
+Accept the GitHub invite to `burinc/a11n-dot-net` (check your GitHub notifications or email),
+then:
+
+```sh
+git clone git@github.com:burinc/a11n-dot-net.git
+cd a11n-dot-net
+```
+
+The tasks need [babashka](https://babashka.org): `brew install borkdude/brew/babashka` on a
+Mac, or see its site for other systems. Then check everything is wired up:
+
+```sh
+bb status
+```
+
+It should end with `http://a11n.net/ -> 301` and `https://a11n.net/ -> 200`.
 
 ## Changing the website
 
