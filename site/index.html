@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>a11n.net · coming soon</title>
+  <meta name="description" content="a11n.net is under construction.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+  <style>
+    :root {
+      --bg1: #1e1b4b; --bg2: #0f766e; --fg: #f8fafc; --muted: #cbd5e1; --accent: #facc15;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      display: grid; place-items: center; padding: 2rem;
+      font-family: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: var(--fg);
+      background: linear-gradient(135deg, var(--bg1), var(--bg2));
+    }
+    main { max-width: 36rem; text-align: center; }
+    .logo {
+      font-size: clamp(3rem, 12vw, 6rem); font-weight: 800; letter-spacing: -0.04em; margin: 0;
+    }
+    .logo span { color: var(--accent); }
+    .rocket { font-size: 3rem; display: inline-block; animation: bob 3s ease-in-out infinite; }
+    p { color: var(--muted); font-size: 1.15rem; line-height: 1.6; margin: 0.75rem 0 0; }
+    .badge {
+      display: inline-block; margin-top: 2rem; padding: 0.5rem 1.1rem; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.08);
+      font-size: 0.95rem; letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    @media (prefers-reduced-motion: reduce) { .rocket { animation: none; } }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="rocket" aria-hidden="true">🚀</div>
+    <h1 class="logo">a11n<span>.</span>net</h1>
+    <p>Something is being built here. Check back soon.</p>
+    <div class="badge">Coming soon</div>
+  </main>
+</body>
+</html>

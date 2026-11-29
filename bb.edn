@@ -1,0 +1,76 @@
+{:paths []
+ :tasks
+ {:requires ([babashka.process :refer [shell sh]]
+             [clojure.string :as str])
+  :init
+  (do
+    ;; Which box to talk to. Defaults to the `a11n` alias in ~/.ssh/config.
+    ;; A11N_SSH=root@168.144.163.76 A11N_SSH_KEY=~/.ssh/id_rsa_burinc works too.
+    (def target (or (System/getenv "A11N_SSH") "a11n"))
+    (def key-file (System/getenv "A11N_SSH_KEY"))
+    (def ssh-opts (concat ["-o" "BatchMode=yes" "-o" "ConnectTimeout=10"]
+                          (when key-file ["-o" "IdentitiesOnly=yes" "-i" key-file])))
+    (defn remote! [cmd] (apply shell "ssh" (concat ssh-opts [target cmd])))
+    (defn remote [cmd] (apply shell {:continue true} "ssh" (concat ssh-opts [target cmd])))
+    (defn copy! [local remote-path]
+      (apply shell "scp" "-q" (concat ssh-opts [local (str target ":" remote-path)])))
+    (def domains ["a11n.net" "www.a11n.net"]))
+
+  info
+  {:doc "Cheatsheet"
+   :task (println (str/join "\n"
+                            ["a11n-dot-net: the a11n.net box (DigitalOcean syd1, Ubuntu 24.04, nginx)"
+                             ""
+                             "  bb status      read-only: nginx, ufw, cert, what http(s) answers"
+                             "  bb provision   apt nginx + certbot, ufw, install the nginx site (idempotent)"
+                             "  bb deploy      copy site/ to /var/www/a11n.net and reload nginx"
+                             "  bb tls         Let's Encrypt cert for a11n.net + www (DNS must resolve first)"
+                             "  bb ssh         open a root shell on the box"
+                             ""
+                             (str "target: " target (when key-file (str " (key " key-file ")")))]))}
+
+  status
+  {:doc "Read-only: nginx, ufw, certificate and what the site answers"
+   :task (do (remote "systemctl is-active nginx; ufw status | head -6; ls /etc/letsencrypt/live 2>/dev/null || echo 'no certificates yet'")
+             (doseq [u ["http://a11n.net/" "https://a11n.net/"]]
+               (let [r (sh "curl" "-s" "-o" "/dev/null" "-m" "10" "-w" "%{http_code}" u)]
+                 (println u "->" (if (str/blank? (:out r)) "no answer" (:out r))))))}
+
+  provision
+  {:doc "Install nginx + certbot, open ssh/http/https in ufw, install the nginx site. Idempotent."
+   :task (do (println "== packages ==")
+             (remote! "DEBIAN_FRONTEND=noninteractive apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq nginx certbot python3-certbot-nginx rsync >/dev/null && echo ok")
+             (println "== firewall ==")
+             (remote! "ufw allow OpenSSH >/dev/null && ufw allow 'Nginx Full' >/dev/null && ufw --force enable >/dev/null && ufw status | head -6")
+             (println "== nginx site ==")
+             (remote! "mkdir -p /var/www/a11n.net")
+             (copy! "config/nginx/a11n.net.conf" "/etc/nginx/sites-available/a11n.net")
+             ;; The repo file has no 443 block. When a cert already exists, let certbot
+             ;; put it back so re-running provision never drops https.
+             (remote! (str "ln -sf /etc/nginx/sites-available/a11n.net /etc/nginx/sites-enabled/a11n.net"
+                           " && rm -f /etc/nginx/sites-enabled/default"
+                           " && if [ -d /etc/letsencrypt/live/a11n.net ]; then certbot install --nginx --cert-name a11n.net --redirect -n; fi"
+                           " && nginx -t && systemctl reload nginx && echo 'nginx reloaded'"))
+             (println "next: bb deploy"))}
+
+  deploy
+  {:doc "Copy site/ to /var/www/a11n.net and reload nginx"
+   :task (do (apply shell "rsync" "-az" "--delete" "-e" (str/join " " (cons "ssh" ssh-opts))
+                    ["site/" (str target ":/var/www/a11n.net/")])
+             (remote! "chown -R www-data:www-data /var/www/a11n.net && nginx -t 2>/dev/null && systemctl reload nginx")
+             (println "deployed site/ ->" target ":/var/www/a11n.net"))}
+
+  tls
+  {:doc "Get a Let's Encrypt certificate for a11n.net + www.a11n.net and turn on the https redirect"
+   :task (let [unresolved (remove (fn [d] (seq (str/trim (:out (sh "dig" "+short" "A" d))))) domains)]
+           (when (seq unresolved)
+             (println "these don't resolve yet, so Let's Encrypt can't check them:" (str/join ", " unresolved))
+             (println "point a11n.net's nameservers at ns1-3.digitalocean.com in Namecheap, wait, then retry")
+             (System/exit 1))
+           (remote! (str "certbot --nginx -n --agree-tos --register-unsafely-without-email --redirect "
+                         (str/join " " (map (fn [d] (str "-d " d)) domains))))
+           (remote! "systemctl list-timers certbot.timer --no-pager | head -3"))}
+
+  ssh
+  {:doc "Open a root shell on the box"
+   :task (apply shell "ssh" (concat (when key-file ["-o" "IdentitiesOnly=yes" "-i" key-file]) [target]))}}}
