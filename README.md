@@ -91,6 +91,35 @@ If it shows anything else, type `no` and tell the owner. You should land at a
 | `Too many authentication failures` | Add the `IdentitiesOnly yes` line |
 | `Connection timed out` | Some school or public Wi-Fi blocks ssh. Try another network or a phone hotspot |
 
+#### Checking your key
+
+If you still get `Permission denied`, run these four commands and send the output to the owner.
+None of them print anything secret.
+
+```sh
+ls -l ~/.ssh/id_ed25519_max*
+ssh-keygen -lf ~/.ssh/id_ed25519_max.pub
+ssh-keygen -y -f ~/.ssh/id_ed25519_max | ssh-keygen -lf -
+ssh -v a11n 2>&1 | grep -E "Offering|Server accepts|Authenticated|denied|identity file|Host key"
+```
+
+What the output tells you:
+
+- The private key should show `-rw-------` in the first line. If not, run `chmod 600 ~/.ssh/id_ed25519_max`.
+- The second and third commands should both print
+  `SHA256:I29UambXPlZItowqYZdzVN7H7dnDzM+o5l6Xxw8TAgY`. That's the key the server trusts. (The
+  DigitalOcean dashboard shows the same key in the older MD5 form,
+  `13:47:81:86:9e:ee:b7:19:83:1c:5b:9b:ec:70:bc:54`, so don't compare those two against each other.)
+- If the second line differs from the third, the `.pub` file doesn't belong to your private key.
+  The third line is the one that counts, since it's worked out from the private key itself.
+- If the third line is a different `SHA256:`, you have a different key. Send the owner your `.pub`
+  file and they'll add it to the server.
+- If the third command says "incorrect passphrase" or "invalid format", the private key got
+  damaged when it was copied. Copy the file again rather than pasting its text.
+- In the `ssh -v` output, look for `Offering public key: ... id_ed25519_max` followed by
+  `Server accepts key`. If `id_ed25519_max` is never offered, ssh didn't use your `Host` block:
+  check the name you typed matches `Host a11n a11n.net`, and that the `IdentityFile` path is right.
+
 ### 4. Get the repo and the tools
 
 Accept the GitHub invite to `burinc/a11n-dot-net` (check your GitHub notifications or email),
