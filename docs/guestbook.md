@@ -46,7 +46,7 @@ To see which sites the function accepts, run this check. This asks the function 
 given site may call it, the same question a browser asks before signing. It sends no entry.
 
 ```sh
-for o in https://a11n.net https://www.a11n.net https://arch2kx.pages.dev; do
+for o in https://a11n.net https://www.a11n.net; do
   curl -s -o /dev/null -X OPTIONS -H "Origin: $o" -H 'Access-Control-Request-Method: POST' \
     -w "%{http_code} allow-origin=%header{access-control-allow-origin}  $o\n" \
     https://dgtypqowdxsmqbygzmnz.supabase.co/functions/v1/guestbook-sign
@@ -61,15 +61,15 @@ What it printed on 2026-11-29, before the fix:
 204 allow-origin=https://arch2kx.pages.dev  https://arch2kx.pages.dev
 ```
 
-An empty `allow-origin` means "no". After step 1 below, all three lines should show their own
-address.
+An empty `allow-origin` means "no". Now both lines show their own address. The old
+`arch2kx.pages.dev` was taken out on 2026-11-30, after the Cloudflare site was deleted.
 
 ## Finishing the setup
 
 ### 1. Supabase: allow the new domain
 
 Set the function's `ALLOWED_ORIGINS` secret to every site that may sign, comma-separated, no
-spaces, no trailing `/`. Keep the old address until it redirects here.
+spaces, no trailing `/`.
 
 The repo's copy of the function has these as its default, but the live one only falls back to
 that default after a redeploy. Setting the secret works whatever version is deployed, so do that.
@@ -78,7 +78,7 @@ that default after a redeploy. Setting the secret works whatever version is depl
 `ALLOWED_ORIGINS` with:
 
 ```
-https://a11n.net,https://www.a11n.net,https://arch2kx.pages.dev
+https://a11n.net,https://www.a11n.net
 ```
 
 **Or from a terminal**, using the Supabase CLI through `npx` (nothing to install; checked with CLI
@@ -88,7 +88,7 @@ isn't linked to one:
 ```sh
 npx supabase login
 npx supabase secrets set --remote=dgtypqowdxsmqbygzmnz \
-  ALLOWED_ORIGINS=https://a11n.net,https://www.a11n.net,https://arch2kx.pages.dev
+  ALLOWED_ORIGINS=https://a11n.net,https://www.a11n.net
 npx supabase secrets list --remote=dgtypqowdxsmqbygzmnz   # shows names, not values
 ```
 
@@ -98,7 +98,7 @@ Secrets reach the function straight away, with no redeploy. Rerun the check abov
 
 hCaptcha only shows its widget on domains listed for the sitekey
 `5722ae92-a69a-44a0-9130-d47eac60fcf6`. In the hCaptcha dashboard, open that site's settings and
-add `a11n.net` and `www.a11n.net` next to `arch2kx.pages.dev`.
+make sure `a11n.net` and `www.a11n.net` are listed. `arch2kx.pages.dev` can be removed.
 
 The function's `HCAPTCHA_SECRET` secret in Supabase must come from **the same hCaptcha account**
 that has this sitekey under Sites (account menu, then Settings, then Secrets). A secret from any

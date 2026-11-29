@@ -129,6 +129,11 @@ so an in-place reload reads a cut-off copy and fails with `unexpected end of fil
 
 ## Retiring arch2kx.pages.dev
 
+**Done 2026-11-30, differently from the plan below:** the Cloudflare Pages site was deleted rather
+than redirected, so `arch2kx.pages.dev` no longer answers at all, and old links to it are dead.
+`https://arch2kx.pages.dev` was taken out of `ALLOWED_ORIGINS` the same day. The plan is kept
+for the record.
+
 Leave the Cloudflare site up until the guestbook works on a11n.net (see [guestbook.md](guestbook.md)).
 After that the old address can send visitors here. In the `arch2kx/arch2kx-site` repo, swap the one
 line in `_redirects` for:

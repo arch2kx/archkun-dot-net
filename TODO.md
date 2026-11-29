@@ -17,9 +17,9 @@ roughly in this order. Tick each one off here when it's done, and commit the cha
 - [x] **Finish moving the Supabase keep-alive.** Both secrets set on 2026-11-29 and a run by hand
       passed that day. `bb keepalive:status` shows the latest runs:
       [docs/keep-alive-setup.md](docs/keep-alive-setup.md).
-- [ ] **Point the old address at the new one.** The guestbook works on a11n.net (signed
-      2026-11-30), so make `arch2kx.pages.dev` redirect to a11n.net:
+- [x] **Retire the old address.** The Cloudflare Pages site was deleted on 2026-11-30 instead of
+      redirected, so `arch2kx.pages.dev` no longer answers. `https://arch2kx.pages.dev` was
+      dropped from `ALLOWED_ORIGINS` the same day:
       [docs/migration-from-cloudflare.md](docs/migration-from-cloudflare.md#retiring-arch2kxpagesdev).
-      Then drop `https://arch2kx.pages.dev` from `ALLOWED_ORIGINS`.
 - [x] **Pick a license for this repo.** AGPL-3.0, the same as the old site. `LICENSE` at the root
       is the old repo's file, unchanged.
