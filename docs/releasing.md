@@ -44,7 +44,15 @@ git status -sb              # first line should be "## main...origin/main", noth
 bb deploy && bb status      # if the site changed since the last deploy
 ```
 
-**2. Create the tag and push it.** `-a` makes an *annotated* tag, which stores a message plus who
+**2. Write the release notes.** Copy the last release's notes from `docs/releases/` to a new file,
+say `docs/releases/v1.1.0.md`, and rewrite it. Say what changed for someone using the site or the
+repo, and anything that's still broken. Commit and push it now, before tagging, so the tag
+includes its own notes.
+
+If you'd like a first draft, `git log --oneline v1.0.0..HEAD` lists every commit since the last
+tag. GitHub can also write one for you; step 4 explains how.
+
+**3. Create the tag and push it.** `-a` makes an *annotated* tag, which stores a message plus who
 made it and when. A tag without `-a` is just a name pointing at a commit. Tags aren't pushed with
 your commits, so push each one by name:
 
@@ -55,13 +63,6 @@ git push origin v1.1.0
 
 Check it: `git show v1.1.0 --no-patch` prints the message. `git ls-remote --tags origin` lists
 the tags GitHub has.
-
-**3. Write the release notes.** Copy the last release's notes from `docs/releases/` to a new file,
-say `docs/releases/v1.1.0.md`, and rewrite it. Say what changed for someone visiting the site,
-and anything that's still broken. Commit that file too.
-
-If you'd like a first draft, GitHub can list the commits since the last tag for you. Step 4
-explains how.
 
 **4. Create the release from the tag.** `--verify-tag` makes `gh` stop with an error if the tag
 isn't on GitHub yet, instead of quietly making a new tag on whatever `main` is:
