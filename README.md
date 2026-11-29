@@ -15,6 +15,7 @@ scratch and nobody has to remember what they typed into it.
 | `config/nginx/a11n.net.conf` | The nginx config that serves `site/` |
 | `bb.edn` | The tasks that set up the server and publish the site |
 | `keys/` | Public ssh keys (`.pub` only) that `bb keys:add` puts on the server |
+| `SETUP.md` | Step-by-step laptop setup, written so a coding agent can run it |
 | `CLAUDE.md`, `AGENTS.md` | Guide for coding agents such as Claude Code: how the project works and the rules for the server |
 
 ## The server
@@ -151,8 +152,15 @@ It should end with `http://a11n.net/ -> 301` and `https://a11n.net/ -> 200`.
 
 If you use [Claude Code](https://claude.com/claude-code), start it from inside the repo folder
 (`cd a11n-dot-net && claude`). It reads `CLAUDE.md` automatically, so it already knows how the
-site is deployed and which server commands to ask about first. A good first prompt is
-"run bb status and explain what each line means".
+site is deployed and which server commands to ask about first.
+
+To have it check (and fix) this whole setup for you, say:
+
+> Follow SETUP.md and tell me what you find at each step.
+
+[`SETUP.md`](SETUP.md) walks it through the key, the ssh config, the server's host key, the
+tools and the GitHub login, checking each before changing anything. After that, a good next
+prompt is "run bb status and explain what each line means".
 
 ## Changing the website
 

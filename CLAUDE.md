@@ -4,6 +4,15 @@ This repo is the website [a11n.net](https://a11n.net) and the small server it ru
 person you're working with is a young developer who is learning. Treat every session as a
 chance to teach as well as to get things done.
 
+## New laptop, or ssh / `bb status` failing?
+
+Follow [SETUP.md](SETUP.md) before anything else. It checks the ssh key, ssh config, server host
+key, tools and GitHub login one step at a time.
+
+Never run `ssh-keygen` to create a key, and never overwrite `~/.ssh/id_ed25519_max`. The server
+only trusts the key the owner hands out; a freshly generated key with that name is what locked
+this laptop out the first time. Never print a private key.
+
 ## How to work with them
 
 - Explain what you're about to do and why, in plain words, before you do it. Short is fine.
