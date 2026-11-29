@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BA direction mockup — arch2kx-site</title>
+
+    <script>
+      // Same pre-paint trick as the real site, so the mockup never flashes.
+      if (
+        (localStorage.getItem("mockup-theme") ??
+          (matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light")) === "dark"
+      ) {
+        document.documentElement.classList.add("dark");
+        document.documentElement.style.colorScheme = "dark";
+        document.documentElement.style.backgroundColor = "#161616";
+      } else {
+        document.documentElement.style.colorScheme = "light";
+        document.documentElement.style.backgroundColor = "#f3f4f6";
+      }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@100..900&family=Source+Code+Pro:wght@400;600&family=Unbounded:wght@400..900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="mockup.css" />
+  </head>
+
+  <body>
+    <div class="mock-bar">
+      <span
+        ><b>MOCKUP</b> — Blue Archive direction. Not wired to the real
+        site.</span
+      >
+      <button type="button" id="theme-toggle">Toggle theme</button>
+    </div>
+
+    <!-- Move 01: the skew becomes the nav's grammar -->
+    <nav class="topbar">
+      <a href="#" class="topbar-home">
+        <img src="../images/arch_giko_hoshi_new.webp" alt="" />
+        <span>arch2k2x</span>
+      </a>
+      <div class="topbar-nav">
+        <a href="#" class="nav-btn"><span>About</span></a>
+        <a href="#projects" class="nav-btn active"><span>Projects</span></a>
+        <a href="#fun-stuff" class="nav-btn"><span>Fun Stuff</span></a>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="action-link" aria-label="Theme">
+          <i class="fa-solid fa-moon" aria-hidden="true"></i>
+        </button>
+        <a href="#" class="action-link" aria-label="Ko-fi">
+          <i class="fa-brands fa-ko-fi" aria-hidden="true"></i>
+        </a>
+        <a href="#" class="action-link" aria-label="Discord">
+          <i class="fa-brands fa-discord" aria-hidden="true"></i>
+        </a>
+        <a href="#" class="action-link" aria-label="GitHub">
+          <i class="fa-brands fa-github" aria-hidden="true"></i>
+        </a>
+        <a href="#" class="action-link" aria-label="Privacy">
+          <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+        </a>
+      </div>
+    </nav>
+
+    <!-- Move 04: the empty 60% gets hatch and a bracketed frame -->
+    <header class="hero">
+      <div class="hero-copy">
+        <img
+          class="hero-logo"
+          src="../images/arch_kun_ba-logo_light.webp"
+          alt="arch kun"
+        />
+        <p class="hero-tagline">
+          Hello, I like to code Blue Archive-themed projects.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="explore-btn"><span>Explore</span></a>
+          <a href="#fun-stuff" class="ghost-btn"><span>Fun Stuff</span></a>
+        </div>
+      </div>
+      <div class="hero-frame">
+        <img src="../images/arch2k2x_ba-style_light.webp" alt="" />
+      </div>
+    </header>
+
+    <!-- Move 02 + 03: panels, and a heading on a skewed plate -->
+    <section class="section" id="projects">
+      <div class="section-head">
+        <h2 class="section-title"><span>Projects</span></h2>
+      </div>
+      <p class="section-note">
+        Seven things that exist and run. Extensions, a game, two quizzes, and a
+        cowsay joke.
+      </p>
+
+      <div class="panel-grid">
+        <article class="panel panel-featured">
+          <div class="panel-header">
+            <img src="../images/bamg_icon.webp" alt="" />
+            <h3 class="panel-title">Blue Archive Merch Guesser</h3>
+          </div>
+          <div class="panel-body">
+            <div class="panel-copy">
+              <p class="panel-desc">
+                Guess the price of real Blue Archive merch from AmiAmi listings!
+              </p>
+              <div class="panel-links">
+                <a href="#" class="link-btn"
+                  ><span
+                    ><i class="fa-solid fa-globe" aria-hidden="true"></i>
+                    Website</span
+                  ></a
+                >
+                <a href="#" class="link-btn"
+                  ><span
+                    ><i class="fa-brands fa-github" aria-hidden="true"></i>
+                    GitHub</span
+                  ></a
+                >
+              </div>
+            </div>
+            <div class="panel-shot">
+              <img
+                src="../images/bamg_showcase.png"
+                alt="Blue Archive Merch Guesser screenshot"
+              />
+            </div>
+          </div>
+        </article>
+
+        <article class="panel panel-banner">
+          <div class="panel-header">
+            <img src="../images/ba-pop-int-icon.png" alt="" />
+            <h3 class="panel-title">BA Pop-Up Interrupter</h3>
+          </div>
+          <div class="panel-body">
+            <p class="panel-desc">
+              Chrome/Firefox extension of Blue Archive characters interrupting
+              via a pop-up!
+            </p>
+            <div class="panel-links">
+              <a href="#" class="link-btn"
+                ><span
+                  ><img src="../images/chrome-icon.webp" alt="" />
+                  Chrome</span
+                ></a
+              >
+              <a href="#" class="link-btn"
+                ><span
+                  ><img src="../images/firefox-icon.webp" alt="" />
+                  Firefox</span
+                ></a
+              >
+              <a href="#" class="link-btn"
+                ><span
+                  ><i class="fa-brands fa-github" aria-hidden="true"></i>
+                  GitHub</span
+                ></a
+              >
+            </div>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-header">
+            <img src="../images/mika_etp_icon.webp" alt="" />
+            <h3 class="panel-title">Eden Treaty Pandemonium</h3>
+          </div>
+          <div class="panel-body">
+            <p class="panel-desc">
+              Get the Trinity-loving princess to fight against Gehenna students!
+            </p>
+            <div class="panel-links">
+              <a href="#" class="link-btn"><span>itch.io</span></a>
+              <a href="#" class="link-btn"
+                ><span
+                  ><i class="fa-brands fa-github" aria-hidden="true"></i>
+                  GitHub</span
+                ></a
+              >
+            </div>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-header">
+            <img src="../images/arona.webp" alt="" />
+            <h3 class="panel-title">Aronasay</h3>
+          </div>
+          <div class="panel-body">
+            <p class="panel-desc">Cowsay but Arona from Blue Archive!</p>
+            <div class="panel-links">
+              <a href="#" class="link-btn"
+                ><span
+                  ><i class="fa-solid fa-globe" aria-hidden="true"></i>
+                  Website</span
+                ></a
+              >
+              <a href="#" class="link-btn"
+                ><span
+                  ><i class="fa-brands fa-github" aria-hidden="true"></i>
+                  GitHub</span
+                ></a
+              >
+            </div>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-header">
+            <img src="../images/ba_student_quiz_icon.webp" alt="" />
+            <h3 class="panel-title">Blue Archive Student Quiz</h3>
+          </div>
+          <div class="panel-body">
+            <p class="panel-desc">
+              Test your Blue Archive knowledge on students' traits!
+            </p>
+            <div class="panel-links">
+              <a href="#" class="link-btn"
+                ><span
+                  ><i class="fa-solid fa-globe" aria-hidden="true"></i>
+                  Website</span
+                ></a
+              >
+              <a href="#" class="link-btn"
+                ><span
+                  ><i class="fa-brands fa-github" aria-hidden="true"></i>
+                  GitHub</span
+                ></a
+              >
+            </div>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-header">
+            <img src="../images/ss_fork_icon.webp" alt="" />
+            <h3 class="panel-title">SeiaSinger Fork</h3>
+          </div>
+          <div class="panel-body">
+            <p class="panel-desc">
+              Chrome/Firefox extension of Seia singing on a browser tab with
+              video. Forked from Chikenuwu's original.
+            </p>
+            <div class="panel-links">
+              <a href="#" class="link-btn"
+                ><span
+                  ><img src="../images/chrome-icon.webp" alt="" />
+                  Chrome</span
+                ></a
+              >
+              <a href="#" class="link-btn"
+                ><span
+                  ><i class="fa-brands fa-github" aria-hidden="true"></i>
+                  GitHub</span
+                ></a
+              >
+            </div>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-header">
+            <img src="../images/sechifyts-icon-128.webp" alt="" />
+            <h3 class="panel-title">Sechify TypeScript</h3>
+          </div>
+          <div class="panel-body">
+            <p class="panel-desc">
+              Chrome/Firefox extension forked from Chikenuwu's Sechify.
+            </p>
+            <div class="panel-links">
+              <a href="#" class="link-btn"
+                ><span
+                  ><img src="../images/firefox-icon.webp" alt="" />
+                  Firefox</span
+                ></a
+              >
+              <a href="#" class="link-btn"
+                ><span
+                  ><i class="fa-brands fa-github" aria-hidden="true"></i>
+                  GitHub</span
+                ></a
+              >
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="fun-stuff">
+      <div class="section-head">
+        <h2 class="section-title"><span>Guest Book</span></h2>
+      </div>
+
+      <div class="gb">
+        <p class="gb-notice">
+          Entries are public and stay in the book. No email, no account — just
+          leave a name you're happy for strangers to read.
+        </p>
+        <input type="text" placeholder="Your name" maxlength="50" />
+        <textarea placeholder="Leave a message..." maxlength="280"></textarea>
+        <button type="button" class="gb-submit" id="gb-demo">
+          <span>Sign</span>
+        </button>
+        <p class="gb-status" id="gb-status"></p>
+
+        <div class="gb-entries">
+          <div class="gb-entry">
+            <span class="gb-entry-name">Arch Kun</span>
+            <p class="gb-entry-msg">Update database backend to Supabase ⚡ instead of Firebase 🔥</p>
+            <span class="gb-entry-date">2026-09-03 21:57:45 UTC+10</span>
+          </div>
+          <div class="gb-entry">
+            <span class="gb-entry-name">Baconsawl</span>
+            <p class="gb-entry-msg">Umazing 👍! Keep Going!</p>
+            <span class="gb-entry-date">2026-08-17 13:06:56 UTC+7</span>
+          </div>
+          <div class="gb-entry">
+            <span class="gb-entry-name">Draconic</span>
+            <p class="gb-entry-msg">Hi, Draconic here. Testing Arch's website and his cool stuff!</p>
+            <span class="gb-entry-date">2026-07-03 08:17:17 UTC+7</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="foot">
+      © 2026 arch2kx. Licensed under AGPL-3.0. Blue Archive assets © NEXON
+      Games / Yostar.
+    </footer>
+
+    <script>
+      const root = document.documentElement;
+      document
+        .getElementById("theme-toggle")
+        .addEventListener("click", () => {
+          const dark = root.classList.toggle("dark");
+          root.style.colorScheme = dark ? "dark" : "light";
+          root.style.backgroundColor = dark ? "#161616" : "#f3f4f6";
+          localStorage.setItem("mockup-theme", dark ? "dark" : "light");
+          document.querySelector(".hero-logo").src = dark
+            ? "../images/arch_kun_ba-logo_dark.webp"
+            : "../images/arch_kun_ba-logo_light.webp";
+          document.querySelector(".hero-frame img").src = dark
+            ? "../images/arch2k2x_ba-style_dark.webp"
+            : "../images/arch2k2x_ba-style_light.webp";
+        });
+
+      // Demonstrate the in-flight state the real guest book now has.
+      const btn = document.getElementById("gb-demo");
+      const status = document.getElementById("gb-status");
+      const label = btn.querySelector("span");
+      btn.addEventListener("click", () => {
+        btn.disabled = true;
+        label.textContent = "Signing…";
+        status.textContent = "Signing…";
+        setTimeout(() => {
+          btn.disabled = false;
+          label.textContent = "Sign";
+          status.textContent = "Signed!";
+        }, 1400);
+      });
+
+      // Match the logo to the theme the page actually booted in.
+      if (root.classList.contains("dark")) {
+        document.querySelector(".hero-logo").src =
+          "../images/arch_kun_ba-logo_dark.webp";
+        document.querySelector(".hero-frame img").src =
+          "../images/arch2k2x_ba-style_dark.webp";
+      }
+    </script>
+  </body>
+</html>

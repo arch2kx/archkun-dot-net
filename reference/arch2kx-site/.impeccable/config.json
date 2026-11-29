@@ -1,0 +1,25 @@
+{
+  "buildPath": "comp",
+  "hook": {
+    "enabled": true,
+    "limits": {
+      "maxFindings": 5,
+      "maxChars": 8000
+    }
+  },
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "buried-raster",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-22T10:13:08.923Z",
+        "reason": "Assessment B measured the washes at 40-55% alpha on the live page, not near-opaque, and captured home-light-1440.png / home-dark-1440.png showing BG_AronaRoom renders in full detail in both themes; the opacity-0 hit is .logo-dark, half of a theme crossfade pair (styles.css:524)"
+      }
+    ]
+  }
+}

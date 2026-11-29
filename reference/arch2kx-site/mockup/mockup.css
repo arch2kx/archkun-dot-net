@@ -1,0 +1,786 @@
+/* ============================================================
+   BA direction mockup — arch2kx-site
+   Scratch file. Nothing here is wired to the real site.
+
+   Reads as Blue Archive via four moves:
+     1. the -16deg skew becomes a system, not an easter egg
+     2. SaaS cards become hard-edged panels with filled headers
+     3. headings get a skewed navy plate, not a novelty typeface
+     4. dead space gets diagonal hatch instead of nothing
+   ============================================================ */
+
+/* ------ Tokens ------ */
+:root {
+  color-scheme: light;
+
+  --bg: #f3f4f6;
+  --surface: #fff;
+  --border: #ccc;
+  --text: #545454;
+  --heading: #2b2b2b;
+  --text-muted: #636363;
+
+  --arona: #199de3;
+  --arona-text: #0b6ea3;
+  --navy: #0d51a9;
+  --halo: #e3ffff;
+  --deep: rgb(0 43 79);
+
+  /* Hatch sits on the ground, so it is tuned per theme. */
+  --hatch: rgb(25 157 227 / 22%);
+  --selection: #cfeafb;
+
+  --skew: -16deg;
+  --radius: 5px;
+  --notch: 14px;
+
+  --sans: "Noto Sans", -apple-system, "Segoe UI", Roboto, sans-serif;
+  --display: Unbounded, "Noto Sans", sans-serif;
+  --mono: "Source Code Pro", monospace;
+}
+
+.dark {
+  color-scheme: dark;
+
+  --bg: #161616;
+  --surface: #1f1f1f;
+  --border: #515151;
+  --text: #ccc;
+  --heading: #f2f2f2;
+  --text-muted: #afafaf;
+
+  --arona-text: #199de3;
+  --halo: #d4eeee;
+
+  --hatch: rgb(25 157 227 / 26%);
+  --selection: #0d3b5c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* ------ Browser surfaces: these ship with defaults that belong
+   to no design system, so they get themed too. ------ */
+::selection {
+  background-color: var(--selection);
+  color: var(--heading);
+}
+
+:root {
+  scrollbar-color: var(--border) transparent;
+  accent-color: var(--arona);
+  caret-color: var(--arona);
+}
+
+:focus-visible {
+  outline: 2px solid var(--arona);
+  outline-offset: 2px;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+/* ============================================================
+   Move 01 — the skew as a system
+   One mixin, two halves: the box tilts, the label tilts back.
+   ============================================================ */
+.skewed {
+  transform: skewX(var(--skew));
+}
+
+.skewed > span {
+  display: block;
+  transform: skewX(calc(-1 * var(--skew)));
+}
+
+/* ------ Topbar ------ */
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem clamp(1rem, 4vw, 2.5rem);
+  border-bottom: 1px solid var(--border);
+  background-color: var(--surface);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.topbar-home {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  color: var(--heading);
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.topbar-home img {
+  width: 2rem;
+  height: 2rem;
+}
+
+.topbar-nav {
+  display: flex;
+  gap: 0.5rem;
+  margin-inline-start: auto;
+}
+
+.nav-btn {
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.45rem 1.15rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  text-decoration: none;
+  transform: skewX(var(--skew));
+  transition:
+    border-color 120ms ease,
+    color 120ms ease,
+    background-color 120ms ease;
+}
+
+.nav-btn > span {
+  display: block;
+  transform: skewX(calc(-1 * var(--skew)));
+}
+
+.nav-btn:hover {
+  border-color: var(--arona);
+  color: var(--arona-text);
+}
+
+/* Active fills with Kivotos Navy: white on #0d51a9 is 7.3:1,
+   where white on Arona Blue was 3.01:1. */
+.nav-btn.active {
+  background-color: var(--navy);
+  border-color: var(--navy);
+  color: #fff;
+}
+
+.topbar-actions {
+  display: flex;
+  gap: 0.35rem;
+}
+
+/* Below 760px the nav gets its own row instead of being squeezed
+   between the wordmark and five icons. */
+@media (width <= 760px) {
+  .topbar {
+    flex-wrap: wrap;
+    row-gap: 0.6rem;
+  }
+
+  .topbar-actions {
+    margin-inline-start: auto;
+  }
+
+  .topbar-nav {
+    order: 3;
+    width: 100%;
+    margin-inline-start: 0;
+  }
+
+  .nav-btn {
+    flex: 1;
+    text-align: center;
+  }
+}
+
+.action-link {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background: none;
+  color: var(--text);
+  cursor: pointer;
+  font-size: 1rem;
+  transition:
+    border-color 120ms ease,
+    color 120ms ease;
+}
+
+.action-link:hover {
+  border-color: var(--border);
+  color: var(--arona-text);
+}
+
+/* ============================================================
+   Move 04 — hatch instead of empty floor
+   Pure CSS at the same -16deg. No asset, no request.
+   ============================================================ */
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 2rem;
+  padding: clamp(2.5rem, 6vw, 4rem) clamp(1rem, 4vw, 2.5rem);
+  background-image: repeating-linear-gradient(
+    -16deg,
+    transparent 0 17px,
+    var(--hatch) 17px 19px
+  );
+}
+
+@media (width >= 900px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+    gap: 3.5rem;
+  }
+}
+
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+  max-width: 34rem;
+}
+
+.hero-logo {
+  width: min(100%, 26rem);
+  height: auto;
+}
+
+/* Full-contrast ink, not body grey: grey goes washed out over the
+   tinted hatch ground. */
+.hero-tagline {
+  font-size: clamp(1.05rem, 2vw, 1.3rem);
+  color: var(--heading);
+  margin: 0;
+  text-wrap: balance;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+}
+
+/* The signature, unchanged from the real site: filled pale cyan,
+   deep-sea ink, skewed box with a counter-skewed label. */
+.explore-btn {
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 0.7rem 2rem;
+  border: 1px solid rgb(200 200 200);
+  border-radius: var(--radius);
+  background-color: var(--halo);
+  color: var(--deep);
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  transform: skewX(var(--skew));
+  box-shadow:
+    0 2px 5px rgb(0 0 0 / 20%),
+    0 1px 3px rgb(0 0 0 / 8%);
+  transition: transform 100ms ease-out, filter 100ms ease;
+}
+
+.explore-btn > span {
+  display: block;
+  transform: skewX(calc(-1 * var(--skew)));
+}
+
+.explore-btn:hover {
+  filter: brightness(0.96);
+}
+
+.explore-btn:active {
+  transform: skewX(var(--skew)) scale(0.95);
+}
+
+.ghost-btn {
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 0.7rem 2rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: none;
+  color: var(--heading);
+  text-decoration: none;
+  cursor: pointer;
+  transform: skewX(var(--skew));
+  transition: border-color 120ms ease, color 120ms ease;
+}
+
+.ghost-btn > span {
+  display: block;
+  transform: skewX(calc(-1 * var(--skew)));
+}
+
+.ghost-btn:hover {
+  border-color: var(--arona);
+  color: var(--arona-text);
+}
+
+/* The right half of the hero is the part that used to be empty.
+   A bracketed frame is structure, not content — it costs nothing
+   and stops the gap reading as unfinished. */
+.hero-frame {
+  position: relative;
+  display: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background-color: color-mix(in srgb, var(--surface) 70%, transparent);
+  place-items: center;
+  padding: 1.75rem;
+}
+
+@media (width >= 900px) {
+  .hero-frame {
+    display: grid;
+  }
+}
+
+.hero-frame::before,
+.hero-frame::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-color: var(--arona);
+}
+
+.hero-frame::before {
+  top: 10px;
+  left: 10px;
+  border-top: 2px solid;
+  border-left: 2px solid;
+}
+
+.hero-frame::after {
+  bottom: 10px;
+  right: 10px;
+  border-bottom: 2px solid;
+  border-right: 2px solid;
+}
+
+.hero-frame img {
+  width: 100%;
+  max-width: 26rem;
+  height: auto;
+}
+
+/* ============================================================
+   Move 03 — headings get a bar, not a typeface
+   Full-contrast ink, heavy weight, one skewed Arona bar.
+   Bitcount Single and Work Sans are not loaded on this page.
+   ============================================================ */
+.section {
+  padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1rem, 4vw, 2.5rem);
+  max-width: 76rem;
+  margin: 0 auto;
+}
+
+.section-head {
+  display: flex;
+  margin-bottom: 2rem;
+}
+
+/* The heading sits inside a filled skewed plate — the way Blue
+   Archive labels a section. An accent bar down one side of the
+   block would be the generic version of this. */
+.section-title {
+  font-family: var(--display);
+  font-size: clamp(1.4rem, 3.4vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: #fff;
+  background-color: var(--navy);
+  border-radius: var(--radius);
+  padding: 0.5rem 1.8rem;
+  margin: 0;
+  transform: skewX(var(--skew));
+}
+
+.section-title > span {
+  display: block;
+  transform: skewX(calc(-1 * var(--skew)));
+}
+
+.section-note {
+  color: var(--text-muted);
+  margin: -1.25rem 0 2rem;
+  max-width: 62ch;
+}
+
+/* ============================================================
+   Move 02 — panels, not cards
+   Hard edges, one radius, a notched corner, a filled header
+   band, and a registration bracket. The header band is a header
+   (it carries the title), not an accent rule on a rounded box.
+   ============================================================ */
+.panel-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: 1.25rem;
+}
+
+.panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  min-width: 0;
+  overflow: hidden;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - var(--notch)),
+    calc(100% - var(--notch)) 100%,
+    0 100%
+  );
+  transition: border-color 140ms ease;
+}
+
+.panel:hover {
+  border-color: var(--arona);
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.75rem 1rem;
+  background-color: var(--navy);
+  color: #fff;
+}
+
+.panel-header img {
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: var(--radius);
+  flex: none;
+}
+
+.panel-title {
+  font-family: var(--display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  margin: 0;
+  min-width: 0;
+}
+
+.panel-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1.1rem 1rem 1.4rem;
+  flex: 1;
+}
+
+.panel-desc {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+/* Registration bracket: the mark that says "interface panel"
+   rather than "content card". Restricted to the two promoted
+   tiers so it reads as rank, not as wallpaper on all seven. */
+.panel-featured .panel-body::after,
+.panel-banner .panel-body::after {
+  content: "";
+  position: absolute;
+  bottom: 9px;
+  left: 9px;
+  width: 11px;
+  height: 11px;
+  border-bottom: 2px solid var(--arona);
+  border-left: 2px solid var(--arona);
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.panel-links {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  margin-top: auto;
+}
+
+.link-btn {
+  display: inline-flex;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.32rem 0.9rem;
+  border: 1px solid color-mix(in srgb, var(--arona) 45%, transparent);
+  border-radius: var(--radius);
+  background-color: var(--halo);
+  color: var(--deep);
+  text-decoration: none;
+  transform: skewX(var(--skew));
+  transition: filter 120ms ease;
+}
+
+.link-btn > span {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  transform: skewX(calc(-1 * var(--skew)));
+}
+
+.link-btn:hover {
+  filter: brightness(0.94);
+}
+
+.link-btn img {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+/* Featured tier keeps its own span and gets the screenshot. */
+.panel-featured {
+  grid-column: 1 / -1;
+}
+
+@media (width >= 900px) {
+  .panel-featured .panel-body {
+    flex-direction: row;
+    align-items: center;
+    gap: 1.75rem;
+  }
+
+  .panel-featured .panel-copy {
+    flex: 1.1 1 18rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    min-width: 0;
+  }
+
+  .panel-featured .panel-shot {
+    flex: 1 1 22rem;
+    max-width: 32rem;
+    min-width: 0;
+  }
+}
+
+.panel-shot img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  display: block;
+}
+
+.panel-banner {
+  grid-column: 1 / -1;
+}
+
+/* ============================================================
+   Guest book — the least-authored surface, authored
+   ============================================================ */
+.gb {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  max-width: 36rem;
+}
+
+.gb-notice {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.gb input[type="text"],
+.gb textarea {
+  width: 100%;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--text);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.65rem 0.8rem;
+  transition: border-color 120ms ease;
+}
+
+.gb textarea {
+  min-height: 6rem;
+  resize: vertical;
+}
+
+.gb input[type="text"]:focus,
+.gb textarea:focus {
+  border-color: var(--arona-text);
+  outline: none;
+}
+
+.gb ::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
+}
+
+.gb-submit {
+  align-self: flex-start;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.6rem 1.9rem;
+  border: 1px solid rgb(200 200 200);
+  border-radius: var(--radius);
+  background-color: var(--halo);
+  color: var(--deep);
+  cursor: pointer;
+  user-select: none;
+  transform: skewX(var(--skew));
+  transition: transform 100ms ease-out, filter 100ms ease, opacity 150ms ease;
+}
+
+.gb-submit > span {
+  display: block;
+  transform: skewX(calc(-1 * var(--skew)));
+}
+
+.gb-submit:hover:not(:disabled) {
+  filter: brightness(0.96);
+}
+
+.gb-submit:active:not(:disabled) {
+  transform: skewX(var(--skew)) scale(0.95);
+}
+
+.gb-submit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.gb-status {
+  font-size: 0.875rem;
+  margin: 0;
+  min-height: 1.2em;
+  color: var(--text-muted);
+}
+
+.gb-entries {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+/* Entry cards stay square and inert. Containers do not get the
+   signature — that restraint is what makes the buttons read. */
+.gb-entry {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background-color: var(--surface);
+  padding: 0.85rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.gb-entry-name {
+  font-weight: 700;
+  color: var(--heading);
+  font-size: 0.95rem;
+}
+
+.gb-entry-msg {
+  margin: 0;
+  font-size: 0.9rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.gb-entry-date {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ------ Footer ------ */
+.foot {
+  border-top: 1px solid var(--border);
+  padding: 1.5rem clamp(1rem, 4vw, 2.5rem) 3rem;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+/* ============================================================
+   Motion — one authored moment: panels settle in on load.
+   Exponential ease-out from an already-visible default, so a
+   failed animation leaves the page readable.
+   ============================================================ */
+@keyframes panel-settle {
+  from {
+    opacity: 0;
+    transform: translateY(14px) skewX(-3deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .panel {
+    animation: panel-settle 520ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+
+  .panel:nth-child(1) { animation-delay: 0ms; }
+  .panel:nth-child(2) { animation-delay: 70ms; }
+  .panel:nth-child(3) { animation-delay: 140ms; }
+  .panel:nth-child(4) { animation-delay: 210ms; }
+  .panel:nth-child(5) { animation-delay: 280ms; }
+  .panel:nth-child(6) { animation-delay: 350ms; }
+  .panel:nth-child(7) { animation-delay: 420ms; }
+}
+
+/* ------ Mockup-only chrome: a strip explaining what this is ------ */
+.mock-bar {
+  background-color: var(--navy);
+  color: #fff;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  padding: 0.5rem clamp(1rem, 4vw, 2.5rem);
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.mock-bar b {
+  font-weight: 700;
+}
+
+.mock-bar button {
+  font-family: inherit;
+  font-size: inherit;
+  margin-inline-start: auto;
+  background: none;
+  border: 1px solid rgb(255 255 255 / 45%);
+  border-radius: var(--radius);
+  color: #fff;
+  padding: 0.2rem 0.7rem;
+  cursor: pointer;
+}
+
+.mock-bar button:hover {
+  border-color: #fff;
+}

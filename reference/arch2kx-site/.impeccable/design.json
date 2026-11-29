@@ -1,0 +1,279 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-22T07:20:00.000Z",
+  "title": "Design System: arch2kx-site",
+  "extensions": {
+    "colorMeta": {
+      "arona-blue": {
+        "role": "primary",
+        "displayName": "Arona Blue",
+        "canonical": "#199de3",
+        "darkTheme": "#199de3",
+        "note": "Identical in both themes. Fill and stroke only — never body-size text on light ground (2.74:1).",
+        "tonalRamp": ["#042436", "#06384f", "#08516f", "#0b6ea3", "#148ccb", "#199de3", "#5bc0f0", "#b6e6fb"]
+      },
+      "arona-blue-text": {
+        "role": "primary",
+        "displayName": "Arona Blue Text",
+        "canonical": "#0b6ea3",
+        "darkTheme": "#2cb8e3",
+        "note": "The readable variant. 4.8:1 on #f3f4f6. Also the active nav pill ground so white text clears AA.",
+        "tonalRamp": ["#021822", "#042b3d", "#064a68", "#0b6ea3", "#1189c7", "#2ba5e0", "#74c8ef", "#c6e9fa"]
+      },
+      "kivotos-navy": {
+        "role": "secondary",
+        "displayName": "Kivotos Navy",
+        "canonical": "#0d51a9",
+        "darkTheme": "#0d51a9",
+        "note": "One deliberate use: the banner card tier.",
+        "tonalRamp": ["#030f20", "#061b3a", "#092f63", "#0d51a9", "#1667c9", "#2d84e3", "#76b2ef", "#c2dcf8"]
+      },
+      "halo-cyan": {
+        "role": "tertiary",
+        "displayName": "Halo Cyan",
+        "canonical": "#e3ffff",
+        "darkTheme": "#d4eeee",
+        "note": "CTA key fill. Always paired with Deep Sea Ink rgb(0 43 79).",
+        "tonalRamp": ["#0d2424", "#133636", "#1d5252", "#2a7878", "#53a5a5", "#8fcccc", "#c0eded", "#e3ffff"]
+      },
+      "display-blue": {
+        "role": "tertiary",
+        "displayName": "Display Blue",
+        "canonical": "#3576b3",
+        "darkTheme": "#2cb8e3",
+        "note": "Large display headings ONLY. 4.31:1 — passes solely under the 3:1 large-text threshold at 80px.",
+        "tonalRamp": ["#0a1721", "#102636", "#1a3e57", "#25587c", "#3576b3", "#5b96cc", "#97bfe1", "#d3e5f4"]
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Ground",
+        "canonical": "#f3f4f6",
+        "darkTheme": "#161616",
+        "note": "Blue-biased rather than true grey, which is why the cool accent sits on it without fighting.",
+        "tonalRamp": ["#0d0e10", "#161616", "#242629", "#3a3d42", "#595d64", "#8b9099", "#cdd1d7", "#f3f4f6"]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface",
+        "canonical": "#ffffff",
+        "darkTheme": "#1f1f1f",
+        "tonalRamp": ["#111111", "#1f1f1f", "#2f2f2f", "#474747", "#6b6b6b", "#9c9c9c", "#d4d4d4", "#ffffff"]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Border",
+        "canonical": "#cccccc",
+        "darkTheme": "#515151",
+        "note": "Always 1px solid. Does nearly all the structural work in this system.",
+        "tonalRamp": ["#141414", "#242424", "#373737", "#515151", "#747474", "#a0a0a0", "#cccccc", "#eeeeee"]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#2b2b2b",
+        "darkTheme": "#d1d5db",
+        "note": "Strongest ink. Headings, card titles, icons, focus ring.",
+        "tonalRamp": ["#0a0a0a", "#1a1a1a", "#2b2b2b", "#434343", "#636363", "#8f8f8f", "#c4c4c4", "#ebebeb"]
+      },
+      "ink-body": {
+        "role": "neutral",
+        "displayName": "Ink Body",
+        "canonical": "#545454",
+        "darkTheme": "#cccccc",
+        "tonalRamp": ["#0d0d0d", "#1c1c1c", "#2e2e2e", "#414141", "#545454", "#878787", "#b9b9b9", "#e5e5e5"]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Ink Muted",
+        "canonical": "#636363",
+        "darkTheme": "#afafaf",
+        "note": "Raised from the incumbent #737373, which measured 4.31:1 and missed AA by 0.19. The CSS variable is still named --coming-text after a deleted card; the name lies about its role.",
+        "tonalRamp": ["#101010", "#1f1f1f", "#333333", "#4a4a4a", "#636363", "#929292", "#c0c0c0", "#e8e8e8"]
+      },
+      "terminal-shell": {
+        "role": "neutral",
+        "displayName": "Terminal Shell",
+        "canonical": "#1f1f1f",
+        "darkTheme": "#1f1f1f",
+        "note": "Theme-independent by design. A terminal is a terminal.",
+        "tonalRamp": ["#0a0a0a", "#141414", "#1f1f1f", "#303030", "#4a4a4a", "#747474", "#a8a8a8", "#dcdcdc"]
+      },
+      "status-ok": {
+        "role": "tertiary",
+        "displayName": "Status OK",
+        "canonical": "#0f7a38",
+        "darkTheme": "#1dd35f",
+        "note": "CORRECTED, not extracted. The implementation ships #1dd35f in both themes, which measures 1.81:1 on light ground — the confirmation of the site's only commitment is currently near-invisible. #0f7a38 is 4.9:1.",
+        "tonalRamp": ["#021a0b", "#042d14", "#07491f", "#0f7a38", "#17a84d", "#1dd35f", "#63e694", "#bdf5d2"]
+      },
+      "status-err": {
+        "role": "tertiary",
+        "displayName": "Status Error",
+        "canonical": "#c20e31",
+        "darkTheme": "#f11f46",
+        "note": "CORRECTED, not extracted. The implementation ships #f11f46 in both themes, which measures 3.80:1 on light ground. #c20e31 is 5.3:1.",
+        "tonalRamp": ["#20030a", "#390610", "#5e0a1c", "#8d0e27", "#c20e31", "#ec2149", "#f67c93", "#fccdd6"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "One per section at most. Currently the About heading at up to 80px." },
+      "headline": { "displayName": "Headline", "purpose": "The featured card title — the largest thing in a card family." },
+      "title": { "displayName": "Title", "purpose": "Project card titles." },
+      "body": { "displayName": "Body", "purpose": "All running copy. 42ch on cards, 36rem in prose columns." },
+      "label": { "displayName": "Label", "purpose": "Uppercase status flags such as FEATURED." },
+      "mono": { "displayName": "Mono", "purpose": "Terminal only. Not a stylistic choice — the terminal is real." },
+      "wordmark": { "displayName": "Wordmark", "purpose": "Work Sans, pinned to the topbar title alone." }
+    },
+    "pinnedFaces": [
+      { "family": "Work Sans", "weight": 600, "pinnedTo": ".topbar-title", "note": "One element. Blocking stylesheet in head." },
+      { "family": "Bitcount Single", "weight": 400, "pinnedTo": ".funstuff-section-label", "note": "Two elements. Blocking stylesheet in head." }
+    ],
+    "shadows": [
+      { "name": "paper", "value": "0 2px 5px rgb(0 0 0 / 9%), 0 1px 3px rgb(0 0 0 / 8%)", "purpose": "A sheet resting on the ground. Policy cards." },
+      { "name": "key", "value": "0 2px 5px rgb(0 0 0 / 20%), 0 1px 3px rgb(0 0 0 / 8%)", "purpose": "A pressable control. The skewed CTAs, with scale(0.95) on :active." },
+      { "name": "hardware", "value": "0 8px 12px rgb(0 0 0 / 10%), 0 2px 3px rgb(0 0 0 / 40%)", "purpose": "A recessed device with a hard inner edge. The terminal." },
+      { "name": "lifted-photograph", "value": "0 10px 24px rgb(0 0 0 / 28%)", "purpose": "An image raised off the page. Featured screenshot; Izuna image on hover." },
+      { "name": "ambient-diffuse", "value": "0 4px 24px rgb(0 0 0 / 12%), 0 1px 3px rgb(0 0 0 / 8%)", "purpose": "RETIRED. Styles .funstuff-card, which has no markup. Reviving it would contradict The Flat Container Rule." }
+    ],
+    "motion": [
+      { "name": "token-shift", "value": "150ms ease", "purpose": "Global default for background-color, color and border-color on every element." },
+      { "name": "theme-fade", "value": "100ms ease", "purpose": "Scoped to html.theme-fading during a theme switch; narrows the global transition to a colour-only set so the two classroom artworks and dual logo cross-fade without flash." },
+      { "name": "state-shift", "value": "180ms ease", "purpose": "Card and pill hover — border-color and background." },
+      { "name": "press", "value": "100ms ease-out", "purpose": "CTA transform and opacity. Pairs with skewX(-16deg) scale(0.95) on :active." },
+      { "name": "lift", "value": "100ms ease", "purpose": "The Izuna image hover: translateY(-0.3rem) plus the lifted-photograph shadow." },
+      { "name": "page-enter", "value": "500ms ease both", "purpose": "Section transition: opacity 0 to 1 with translateY(2rem) to 0. Suppressed by .no-animate on first paint and on popstate." },
+      { "name": "reduced-motion", "value": "0.01ms", "purpose": "All animation and transition durations collapse under prefers-reduced-motion; the terminal's print queue also falls back to instant output." }
+    ],
+    "breakpoints": [
+      { "name": "grid-collapse", "value": "46rem", "purpose": "Projects grid drops from two columns to one." },
+      { "name": "mobile", "value": "640px", "purpose": "Topbar restacks to two rows; action labels become sr-only; live terminal swaps for a text fallback." },
+      { "name": "wordmark-hidden", "value": "(width <= 359px), (width >= 641px) and (width <= 820px)", "purpose": "Two disjoint bands where the topbar wordmark is clipped out. On a portrait tablet the site has no wordmark at all." },
+      { "name": "actions-horizontal", "value": "1152px", "purpose": "Topbar action links turn from stacked to horizontal and labels grow to 0.9rem." },
+      { "name": "root-scale", "value": "~1928px", "purpose": "Above this the root font-size clamp (16px, 0.83vw, 28px) begins to grow, scaling every rem together." }
+    ],
+    "radiiIncumbent": {
+      "note": "Eight distinct values with no ratio between them. Each sits within 2px of the three-step scale in the frontmatter; 8px and 0.5rem are the same number written twice.",
+      "values": ["0.3em", "5px", "6px", "8px", "0.5rem", "0.6rem", "10px", "12px"]
+    },
+    "signature": {
+      "name": "The sixteen-degree parallelogram",
+      "value": "transform: skewX(-16deg) on the box, skewX(16deg) on the inner element",
+      "purpose": "A direct quote of Blue Archive's button geometry — the one mark in this system that could not belong to another product.",
+      "coverage": "2 of roughly 40 interactive elements. Both home CTAs. Natural unclaimed homes: the Sign button, the active nav state."
+    }
+  },
+  "components": [
+    {
+      "name": "CTA Key",
+      "kind": "button",
+      "refersTo": "button-cta",
+      "description": "The signature skewed call-to-action. Halo Cyan fill, Deep Sea Ink text, press-scale on active.",
+      "html": "<a class=\"ds-cta\" href=\"#\"><span>View My Projects ⇀</span></a>",
+      "css": ".ds-cta { display: inline-block; font-size: 1rem; font-weight: 600; font-family: 'Noto Sans', system-ui, sans-serif; border: 1px solid rgb(200 200 200); background-color: #e3ffff; color: rgb(0 43 79); border-radius: 5px; padding: 0.625rem 2rem; text-decoration: none; cursor: pointer; user-select: none; white-space: nowrap; transform: skewX(-16deg); box-shadow: 0 2px 5px rgb(0 0 0 / 20%), 0 1px 3px rgb(0 0 0 / 8%); transition: transform 100ms ease-out, opacity 100ms ease-out; } .ds-cta > span { display: block; transform: skewX(16deg); } .ds-cta:active { transform: skewX(-16deg) scale(0.95); } .ds-cta:focus-visible { outline: 2px solid #2b2b2b; outline-offset: 2px; }"
+    },
+    {
+      "name": "Nav Pill",
+      "kind": "nav",
+      "refersTo": "nav-pill",
+      "description": "Default topbar navigation pill — near-black ground, white label.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-pill\" href=\"#\">About</a><a class=\"ds-nav-pill\" href=\"#\">Projects</a></nav>",
+      "css": ".ds-nav { display: flex; gap: 0.4rem; } .ds-nav-pill { background-color: #2b2b2b; color: #fff; border-radius: 5px; padding: 0.7rem 1.7rem; font-family: 'Noto Sans', system-ui, sans-serif; font-size: 0.9rem; font-weight: 400; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color 150ms ease; } .ds-nav-pill:hover { background-color: #3e3e3e; } .ds-nav-pill:focus-visible { outline: 2px solid #2b2b2b; outline-offset: 2px; }"
+    },
+    {
+      "name": "Nav Pill — Active",
+      "kind": "nav",
+      "refersTo": "nav-pill-active",
+      "description": "Current-location state. Uses Arona Blue Text as the ground so white text clears AA; the incumbent #199de3 ground measures 3.01:1 and fails.",
+      "html": "<a class=\"ds-nav-pill-active\" href=\"#\" aria-current=\"page\">Fun Stuff</a>",
+      "css": ".ds-nav-pill-active { background-color: #0b6ea3; color: #fff; border-radius: 5px; padding: 0.7rem 1.7rem; font-family: 'Noto Sans', system-ui, sans-serif; font-size: 0.9rem; font-weight: 400; text-decoration: none; white-space: nowrap; display: inline-block; } .ds-nav-pill-active:focus-visible { outline: 2px solid #2b2b2b; outline-offset: 2px; }"
+    },
+    {
+      "name": "Project Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "The default half-width tier. Flat, hairline-bordered, no shadow at rest or on hover.",
+      "html": "<div class=\"ds-card\"><div class=\"ds-card-head\"><p class=\"ds-card-title\">Aronasay</p><div class=\"ds-card-icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"#2b2b2b\" stroke-width=\"1.8\" stroke-linecap=\"round\"><path d=\"M4 7h16M4 12h10M4 17h7\"/></svg></div></div><p class=\"ds-card-desc\">Cowsay but Arona from Blue Archive!</p><div class=\"ds-card-links\"><a class=\"ds-pill\" href=\"#\">Website</a><a class=\"ds-pill\" href=\"#\">GitHub</a></div></div>",
+      "css": ".ds-card { position: relative; display: flex; flex-direction: column; gap: 0.4rem; border-radius: 12px; border: 1px solid #ccc; background-color: #fff; padding: 1.25rem; min-height: 9.5rem; font-family: 'Noto Sans', system-ui, sans-serif; transition: border-color 180ms ease, background-color 180ms ease; } .ds-card:hover { border-color: #b7b8b9; } .ds-card-head { display: flex; align-items: center; justify-content: space-between; gap: 0.9rem; } .ds-card-title { font-family: Unbounded, 'Noto Sans', sans-serif; font-weight: 800; font-size: 1.4rem; letter-spacing: -0.01em; color: #2b2b2b; line-height: 1.15; margin: 0; } .ds-card-icon { flex: 0 0 auto; width: 2.75rem; height: 2.75rem; border-radius: 8px; display: grid; place-items: center; background-color: #e4e5e7; border: 1px solid #ccc; } .ds-card-desc { font-size: 0.85rem; color: #545454; line-height: 1.5; margin: 0 0 1rem; max-width: 42ch; flex: 1; } .ds-card-links { display: flex; gap: 5px; flex-wrap: wrap; margin-top: auto; } .ds-pill { font-size: 0.8rem; font-weight: 600; color: #2b2b2b; text-decoration: none; background: #fff; border: 1px solid #bababa; height: 2.4rem; padding: 0 1.2rem; border-radius: 5px; display: flex; align-items: center; gap: 6px; line-height: 1; transition: background 180ms, border-color 180ms; } .ds-pill:hover { background: #e4e5e7; border-color: #b7b8b9; } .ds-pill:focus-visible { outline: 2px solid #2b2b2b; outline-offset: 2px; }"
+    },
+    {
+      "name": "Project Card — Featured",
+      "kind": "card",
+      "refersTo": "card-featured",
+      "description": "Top tier. Arona Blue block with near-black text and inverted pill polarity.",
+      "html": "<div class=\"ds-card-featured\"><p class=\"ds-flag\"><svg viewBox=\"0 0 24 24\" width=\"10\" height=\"10\" fill=\"#1c1c1c\" aria-hidden=\"true\"><path d=\"M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z\"/></svg> Featured</p><p class=\"ds-card-featured-title\">Blue Archive Merch Guesser</p><p class=\"ds-card-featured-desc\">Guess the price of real Blue Archive merch from AmiAmi listings!</p><div class=\"ds-card-links\"><a class=\"ds-pill-dark\" href=\"#\">Website</a><a class=\"ds-pill-dark\" href=\"#\">GitHub</a></div></div>",
+      "css": ".ds-card-featured { display: flex; flex-direction: column; gap: 0.4rem; border-radius: 12px; border: 1px solid transparent; background-color: #199de3; padding: 1.25rem; font-family: 'Noto Sans', system-ui, sans-serif; } .ds-flag { display: flex; align-items: center; gap: 0.4rem; font-family: Unbounded, 'Noto Sans', sans-serif; font-size: 0.95rem; font-weight: 700; letter-spacing: 0.02em; text-transform: uppercase; color: #1c1c1c; opacity: 0.85; margin: 0 0 1rem; } .ds-card-featured-title { font-family: Unbounded, 'Noto Sans', sans-serif; font-weight: 800; font-size: 2.2rem; line-height: 1.15; letter-spacing: -0.01em; color: #1c1c1c; margin: 0 0 0.6rem; max-width: 12ch; } .ds-card-featured-desc { font-size: 1rem; line-height: 1.5; color: #1c1c1c; margin: 0 0 1rem; max-width: 34ch; } .ds-pill-dark { font-size: 0.8rem; font-weight: 600; color: #fff; text-decoration: none; background: #1c1c1c; border: 1px solid rgb(0 0 0 / 30%); height: 2.4rem; padding: 0 1.2rem; border-radius: 5px; display: flex; align-items: center; gap: 6px; line-height: 1; transition: background 180ms, border-color 180ms; } .ds-pill-dark:hover { background: #2c2c2c; border-color: rgb(0 0 0 / 50%); } .ds-pill-dark:focus-visible { outline: 2px solid #1c1c1c; outline-offset: 2px; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Guest book field with a bound character counter. Focus shifts the border to Arona Blue.",
+      "html": "<div class=\"ds-field\"><label class=\"ds-sr\" for=\"ds-name\">Your name</label><input class=\"ds-input\" id=\"ds-name\" type=\"text\" placeholder=\"Your name\" maxlength=\"50\" aria-describedby=\"ds-count\"><span class=\"ds-count\" id=\"ds-count\">0 / 50</span></div>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 0.25rem; max-width: 36rem; font-family: 'Noto Sans', system-ui, sans-serif; } .ds-input { background-color: #fff; border: 1px solid #ccc; border-radius: 5px; color: #545454; font-family: inherit; font-size: 0.9rem; padding: 0.6rem 0.75rem; outline: none; width: 100%; box-sizing: border-box; transition: border-color 150ms ease; } .ds-input::placeholder { color: #636363; } .ds-input:focus { border-color: #199de3; } .ds-input:focus-visible { outline: 2px solid #2b2b2b; outline-offset: 2px; } .ds-count { font-size: 0.75rem; color: #636363; text-align: right; } .ds-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }"
+    },
+    {
+      "name": "Submit Button",
+      "kind": "button",
+      "refersTo": "button-submit",
+      "description": "The guest book Sign control. Currently a plain outline button — the natural unclaimed home for the sixteen-degree signature.",
+      "html": "<button class=\"ds-submit\" type=\"submit\">Sign</button>",
+      "css": ".ds-submit { align-self: flex-start; background: transparent; border: 1px solid #bababa; border-radius: 5px; color: #545454; cursor: pointer; font-family: 'Noto Sans', system-ui, sans-serif; font-size: 0.875rem; padding: 0.6rem 1.5rem; transition: background 100ms ease, border-color 100ms ease, opacity 150ms ease; } .ds-submit:hover:not(:disabled) { background-color: #e4e5e7; border-color: #b7b8b9; } .ds-submit:disabled { opacity: 0.5; cursor: not-allowed; } .ds-submit:focus-visible { outline: 2px solid #2b2b2b; outline-offset: 2px; }"
+    },
+    {
+      "name": "Terminal",
+      "kind": "custom",
+      "refersTo": "terminal",
+      "description": "The signature component. Fixed Tokyo Night palette on a theme-independent shell — it does not respond to the theme toggle, and must not.",
+      "html": "<div class=\"ds-term\"><div class=\"ds-term-out\"><span class=\"ds-t-arch\">arch</span><span class=\"ds-t-dim\">@</span><span class=\"ds-t-cyan\">site</span> <span class=\"ds-t-val\">%</span> <span class=\"ds-t-opt\">whoami</span>\n<span class=\"ds-t-val\">arch (arch2kx)</span>\n<span class=\"ds-t-dim\">───────────────</span>\n<span class=\"ds-t-err\">zsh: command not found: 🎉</span></div><div class=\"ds-term-in\"><span class=\"ds-t-val\">%</span><input class=\"ds-term-input\" type=\"text\" aria-label=\"Terminal command\" spellcheck=\"false\" autocomplete=\"off\"></div></div>",
+      "css": ".ds-term { width: min(100ch, 100%); background: #1f1f1f; color: #f2f2f2; font-family: 'Source Code Pro', ui-monospace, monospace; font-size: 0.875rem; font-weight: 500; line-height: 1.3; border-radius: 8px; padding: 1.4rem; display: flex; flex-direction: column; gap: 1rem; box-sizing: border-box; box-shadow: 0 8px 12px rgb(0 0 0 / 10%), 0 2px 3px rgb(0 0 0 / 40%); } .ds-term:focus-within { outline: 2px solid #2b2b2b; outline-offset: 2px; } .ds-term-out { white-space: pre; overflow: auto; } .ds-term-in { display: flex; gap: 0.5ch; } .ds-term-input { background: transparent; border: none; color: #f2f2f2; -webkit-text-fill-color: #f2f2f2; font-family: inherit; font-size: inherit; outline: none; flex: 1; caret-color: #ccc; } .ds-t-arch { color: #7aa2f7; font-weight: 800; } .ds-t-cyan { color: #7dcfff; font-weight: 800; } .ds-t-opt { color: #9ece6a; } .ds-t-val { color: #c0caf5; } .ds-t-dim { color: #565f89; } .ds-t-err { color: #f7768e; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Schale Workstation, Day and Night",
+    "overview": "A developer's desk built out of Blue Archive's interface parts, standing in a room that turns from day to night. The desk is the hard half: parallelogram keys, a cyan accent that fills shapes rather than whispering, hairline-bordered cards, and a Tokyo Night terminal that is a real working artifact rather than a picture of one. The room is the soft half: two full classroom illustrations that cross-fade under a tinted wash when the theme flips, a logo that dissolves between light and dark twins, a guest book, a sound that plays when you click a drawing of Izuna.\n\nBoth halves are literally in the code and neither is decoration. The workstation explains the skew, the accent, the borders and the monospace. The room explains the backgrounds, the dual logo, the pre-paint theme script and the fussiest engineering in the build. Design decisions should be traceable to one half or the other; anything traceable to neither is probably a default that wandered in.\n\nThe warmth is carried by content, never by the palette. This system is cool-toned and crisp in its materials and warm in its voice, its artwork and its invitations. That split is deliberate and load-bearing. Warming the neutrals or introducing an amber secondary would read as softer for about a minute and would cost the Blue Archive identity permanently.",
+    "keyCharacteristics": [
+      "Cool materials, warm voice: the palette never apologises for being cold",
+      "Two states, not one: every surface decision is made twice, for day and for night",
+      "Containers recede, controls commit: hairline frames around things, mechanism on things you press",
+      "Fluid before responsive: clamp() and content-driven flex bases carry layout; breakpoints are a last resort",
+      "The terminal is a product, not a prop"
+    ],
+    "rules": [
+      { "name": "The Fill, Not The Text Rule", "body": "Arona Blue fills shapes, draws borders and marks state. It never carries body-size text on a light ground — measured, it manages 2.74:1 there. When the accent has to be read at body size, it becomes Arona Blue Text (#0b6ea3). White on Arona Blue is also forbidden at body size (3.01:1); the active nav pill uses Arona Blue Text as its ground instead.", "section": "colors" },
+      { "name": "The Two Grounds Rule", "body": "No colour is approved until it has been checked against both #f3f4f6 and #161616. The bright status and link values in this system were tuned against dark and shipped unchecked on light, which is how a success message ended up at 1.81:1. Every status and link token is therefore a pair, never a single value.", "section": "colors" },
+      { "name": "The Cool Materials Rule", "body": "Warmth enters through artwork, copy and interaction — never through the palette. No warm neutrals, no amber or peach secondary, no sepia washes.", "section": "colors" },
+      { "name": "The Two Voices Rule", "body": "Unbounded names things; Noto Sans explains them. A heading, title, flag or label is Unbounded. Running prose is Noto Sans. There is no third option, and Work Sans and Bitcount Single are not available for general use — each is pinned to exactly one element and adding a sixth face is not a design decision, it is a network request.", "section": "typography" },
+      { "name": "The Same Words, Same Face Rule", "body": "A given label gets one typeface across the whole site. 'Guest Book' currently renders in Bitcount Single on Fun Stuff and plain Noto Sans on the archive one click later; that is the rule being broken, not an exception to it.", "section": "typography" },
+      { "name": "The Large-Text Exemption Is Not A Loophole", "body": "Display Blue passes only because it ships above 24px. Any colour that relies on the 3:1 large-text threshold must be locked to a display role and may never be reused at body size.", "section": "typography" },
+      { "name": "The Fluid-First Rule", "body": "Reach for clamp(), minmax(0, 1fr) and rem-based flex bases before adding a media query. A new breakpoint needs a reason that fluid sizing cannot serve.", "section": "layout" },
+      { "name": "The Dead Column Rule", "body": "A capped content column must not leave more than about a third of a wide viewport empty. The home section currently holds ~400px of usable width at 1440px because its 29vw term only overtakes 35rem above ~1931px; that is a bug in the cap, not a style.", "section": "layout" },
+      { "name": "The Object Test", "body": "Before adding a shadow, ask whether the thing could be picked up. If the answer is no, it gets a border instead. A card holding text is furniture; a terminal is a device.", "section": "elevation" },
+      { "name": "The Flat Container Rule", "body": "Project cards, the topbar, inputs and entry cards carry no shadow at rest and none on hover. Their state changes are border-colour and background only.", "section": "elevation" },
+      { "name": "The Three Corners Rule", "body": "5px, 8px, 12px. A new radius is a design change requiring a reason, not a free choice.", "section": "shapes" },
+      { "name": "The Signature Belongs To Commitment", "body": "The -16deg skew marks controls that commit the visitor to something — navigating in, submitting, confirming. It never goes on a container, a card, an image frame or a passive label. It currently appears on 2 of roughly 40 interactive elements, which under-uses the system's only unmistakable mark; the Sign button and the active nav state are its natural homes.", "section": "shapes" }
+    ],
+    "dos": [
+      "Do check every new colour against both #f3f4f6 and #161616 before committing it, and record status and link colours as light/dark pairs.",
+      "Do use Arona Blue (#199de3) to fill, stroke and mark state; switch to Arona Blue Text (#0b6ea3) the moment it has to carry body-size text on light ground.",
+      "Do keep radii to 5px, 8px and 12px.",
+      "Do reach for clamp(), minmax(0, 1fr) and rem-based flex bases before writing a media query.",
+      "Do put the -16deg skew on controls that commit — it is the system's signature and it is currently under-used.",
+      "Do give containers a 1px solid border and no shadow; give objects a shadow from the four-value vocabulary.",
+      "Do set every heading, title and label in Unbounded, and all running copy in Noto Sans.",
+      "Do cap running copy at 42ch on cards and 36rem in prose columns.",
+      "Do keep the terminal's Tokyo Night palette fixed across themes."
+    ],
+    "donts": [
+      "Don't warm the neutrals or add an amber, peach or sepia secondary. The palette is cool; the warmth is in the content.",
+      "Don't put white text on Arona Blue at body size (3.01:1), or Arona Blue text on Ground (2.74:1).",
+      "Don't add a sixth typeface, and don't set the same label in two different faces on two different sections.",
+      "Don't add ambient shadows to project cards, inputs, the topbar or entry cards — not at rest, and not on hover.",
+      "Don't introduce a fourth project-card tier; featured, banner and default are the whole hierarchy.",
+      "Don't use #565f89 for terminal text a visitor must read; it is a separator tone at 2.66:1.",
+      "Don't use gradient text, glow shadows, or a gradient as a text fill anywhere. The one gradient in this system is a flat tint wash over the classroom artwork, which is a different job.",
+      "Don't extend the home section's backdrop-filter treatment to other sections; it exists because artwork sits behind it there and nowhere else.",
+      "Don't hide overflow to resolve a layout problem. overflow-x: hidden on html and body and suppressed scrollbars currently conceal a clipped terminal rather than fixing it.",
+      "Don't rely on the large-text contrast exemption outside a display role."
+    ]
+  }
+}
