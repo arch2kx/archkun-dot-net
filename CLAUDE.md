@@ -28,6 +28,8 @@ this laptop out the first time. Never print a private key.
 
 | Path | What it is |
 |---|---|
+| `TODO.md` | Open setup work from the Cloudflare move. Check it at the start of a session; tick items when done |
+| `docs/` | `migration-from-cloudflare.md` (what moved and why) and `guestbook.md` (Supabase + hCaptcha setup) |
 | `site/` | The website. `site/index.html` is the home page. Plain HTML, CSS and JS |
 | `site/js/*.ts` | TypeScript sources. `npx tsc` rebuilds the `.js` beside them; commit both. `bb deploy` skips `.ts` and `.map` |
 | `supabase/` | Guestbook backend (table rules + `guestbook-sign` function) hosted on Supabase, not on the droplet |
@@ -101,7 +103,10 @@ about it.
   the old Cloudflare `_redirects` rule.
 - **The guestbook depends on two outside services.** Its Supabase function only accepts origins in
   its `ALLOWED_ORIGINS` secret, and hCaptcha only works on domains listed for its sitekey. Both
-  are set in those services' dashboards by the site owner, not in this repo.
+  are set in those services' dashboards by the site owner, not in this repo. `docs/guestbook.md`
+  has the steps and a read-only `curl` check that shows which sites the function accepts. Never
+  put the Supabase service-role key or the hCaptcha secret in the repo; only the anon key and
+  the sitekey are public.
 - **A browser still shows the old page after `bb deploy`.** It's the browser cache. Hard-reload
   (Cmd+Shift+R or Ctrl+Shift+R).
 - **`Permission denied (publickey)`.** ssh isn't offering the right key. The `a11n` host block

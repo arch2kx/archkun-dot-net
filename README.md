@@ -7,10 +7,15 @@ The site is plain HTML, CSS and JavaScript served by nginx on a small DigitalOce
 that changes the server lives in this repo as a `bb` task, so the server can be rebuilt from
 scratch and nobody has to remember what they typed into it.
 
+Some setup from the move is still open, mostly for the guestbook. [TODO.md](TODO.md) has the
+checklist, and [docs/](docs/) explains each step.
+
 ## What's where
 
 | Path | What it is |
 |---|---|
+| `TODO.md` | Setup still to do, as a checklist. Tick items off as they're done |
+| `docs/` | Longer notes: [the move from Cloudflare](docs/migration-from-cloudflare.md) and [how the guestbook works](docs/guestbook.md) |
 | `site/` | The website. `site/index.html` is the page you see at a11n.net |
 | `site/js/*.ts` | TypeScript sources for the scripts. `npx tsc` rebuilds the `.js` next to them; only the `.js` is deployed |
 | `package.json`, `tsconfig.json` | The TypeScript compiler setup (`npm install` once, then `npx tsc`) |
@@ -176,6 +181,9 @@ prompt is "run bb status and explain what each line means".
    from disk breaks the links that start with `/`.
 3. Run `bb deploy`. It copies `site/` to the server, and the change is live straight away.
 4. Commit and push, so the repo always matches what's on the server.
+
+The guestbook is the one part that doesn't live on our server. It runs on Supabase and
+hCaptcha, and [docs/guestbook.md](docs/guestbook.md) covers how it works and how to change it.
 
 ## Tasks
 
