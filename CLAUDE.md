@@ -53,6 +53,9 @@ bb tls         # (re)issue the Let's Encrypt certificate
 bb keys:add    # add keys/*.pub to root's authorized_keys (append-only)
 bb keys:remove keys/<name>.pub  # take one key off (backup kept; refuses the last key). Ask first
 bb ssh         # shell on the server as root
+bb keepalive:setup   # set the keep-alive workflow's GitHub secrets; the person pastes the token
+bb keepalive:run     # run the keep-alive on GitHub now and wait for pass/fail
+bb keepalive:status  # read-only: last keep-alive runs, secret names
 ```
 
 The tasks reach the server through the `a11n` alias in `~/.ssh/config` (see README step 2).

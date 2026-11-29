@@ -108,34 +108,14 @@ It used to run from `arch2kx/arch2kx-site`, which ran it successfully every seco
 2026-11-27. That repo was archived around then, and GitHub doesn't run workflows in an archived
 repo, so the 2026-11-29 run never happened. On 2026-11-29 the file was copied here unchanged.
 
-It reads two repo secrets:
-
-| Secret | What it is | Where to get it |
-|---|---|---|
-| `SUPABASE_ACCESS_TOKEN` | A Supabase personal access token. It can manage the project, so treat it like a password | Supabase dashboard, your account (top right), Access Tokens, then Generate new token. Name it something like `a11n-dot-net keep-alive` |
-| `SUPABASE_ANON_KEY` | The public anon key. It's the same one that's in `site/js/guestbook.js` | Copy it from that file |
-
-Set them from the repo folder. `gh secret set` asks you to paste the value, and it never shows
-up on screen or in your shell history. GitHub stores it encrypted, and nobody can read it back,
-including you:
+It reads two repo secrets, `SUPABASE_ACCESS_TOKEN` and `SUPABASE_ANON_KEY`. Three `bb` tasks set
+them up and check on them, and [keep-alive-setup.md](keep-alive-setup.md) walks through it:
 
 ```sh
-gh secret set SUPABASE_ACCESS_TOKEN --repo burinc/a11n-dot-net
-gh secret set SUPABASE_ANON_KEY --repo burinc/a11n-dot-net
-gh secret list --repo burinc/a11n-dot-net        # names and dates only, never values
+bb keepalive:setup     # set both secrets; asks you to paste the access token
+bb keepalive:run       # run it on GitHub now and wait for the result
+bb keepalive:status    # read-only: last runs and which secrets are set
 ```
-
-Then run it once by hand rather than waiting for the schedule, and check it went green:
-
-```sh
-gh workflow run supabase-revive.yml --repo burinc/a11n-dot-net
-gh run list --repo burinc/a11n-dot-net --workflow supabase-revive.yml --limit 1
-gh run view --repo burinc/a11n-dot-net --log-failed     # only if it failed: shows which step
-```
-
-If "Check project status" fails, the access token is wrong or expired. If "Ping the guestbook
-table" fails, it's the anon key. A Supabase token can be given an expiry date, so if the
-workflow starts failing months from now, make a new token and set it again.
 
 ### 4. Prove it
 

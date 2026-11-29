@@ -30,6 +30,10 @@
                              "  bb keys:remove keys/<name>.pub   take one key off the server (keeps a backup)"
                              "  bb ssh         open a root shell on the box"
                              ""
+                             "  bb keepalive:setup    give the Supabase keep-alive workflow its GitHub secrets"
+                             "  bb keepalive:run      run the keep-alive on GitHub now and wait for the result"
+                             "  bb keepalive:status   read-only: last keep-alive runs and which secrets are set"
+                             ""
                              (str "target: " target (when key-file (str " (key " key-file ")")))]))}
 
   status
@@ -124,4 +128,66 @@
 
   ssh
   {:doc "Open a root shell on the box"
-   :task (apply shell "ssh" (concat (when key-file ["-o" "IdentitiesOnly=yes" "-i" key-file]) [target]))}}}
+   :task (apply shell "ssh" (concat (when key-file ["-o" "IdentitiesOnly=yes" "-i" key-file]) [target]))}
+
+  ;; The keep-alive tasks talk to GitHub, not the server. They use `gh`, logged in as any account
+  ;; that can push to the repo. A11N_GH=/path/to/gh-wrapper picks a different gh, e.g. gh-burinc.
+  ;; See docs/keep-alive-setup.md.
+  keepalive:setup
+  {:doc "Set SUPABASE_ANON_KEY and SUPABASE_ACCESS_TOKEN for the keep-alive workflow. Asks you to paste the token"
+   :task (let [gh (or (System/getenv "A11N_GH") "gh")
+               repo "burinc/a11n-dot-net"
+               who (str/trim (:out (sh {:continue true} gh "api" "user" "--jq" ".login")))
+               push? (= "true" (str/trim (:out (sh {:continue true} gh "api" (str "repos/" repo) "--jq" ".permissions.push"))))
+               anon (re-find (re-pattern "eyJ[A-Za-z0-9._-]+") (slurp "site/js/guestbook.js"))]
+           (when (str/blank? who)
+             (println "gh isn't logged in. Run: gh auth login") (System/exit 1))
+           (println "GitHub account:" who)
+           (when-not push?
+             (println (str who " can't push to " repo ", so it can't set secrets there."))
+             (println "Ask the repo owner to add you as a collaborator, or log in as an account that can: gh auth login")
+             (System/exit 1))
+           (when (nil? anon)
+             (println "no anon key found in site/js/guestbook.js") (System/exit 1))
+           (println "== SUPABASE_ANON_KEY (the public key from site/js/guestbook.js)")
+           (shell {:in anon} gh "secret" "set" "SUPABASE_ANON_KEY" "--repo" repo)
+           (println "== SUPABASE_ACCESS_TOKEN")
+           (println "Paste your Supabase access token and press Enter. It won't show on screen.")
+           (println "(Make one at https://supabase.com/dashboard/account/tokens if you haven't.)")
+           (shell gh "secret" "set" "SUPABASE_ACCESS_TOKEN" "--repo" repo)
+           (shell gh "secret" "list" "--repo" repo)
+           (println "next: bb keepalive:run"))}
+
+  keepalive:run
+  {:doc "Start the Supabase keep-alive workflow on GitHub now and wait for it to pass or fail"
+   :task (let [gh (or (System/getenv "A11N_GH") "gh")
+               repo "burinc/a11n-dot-net"
+               wf "supabase-revive.yml"
+               latest (fn [] (str/trim (:out (sh {:continue true} gh "run" "list" "--repo" repo "--workflow" wf
+                                                 "--limit" "1" "--json" "databaseId" "--jq" ".[0].databaseId // empty"))))
+               before (latest)]
+           (shell gh "workflow" "run" wf "--repo" repo)
+           (println "started; waiting for GitHub to pick it up...")
+           (let [id (loop [n 0]
+                      (let [id (latest)]
+                        (cond (and (not (str/blank? id)) (not= id before)) id
+                              (< n 20) (do (Thread/sleep 3000) (recur (inc n)))
+                              :else nil)))]
+             (when (nil? id)
+               (println "the run didn't show up within a minute; check: bb keepalive:status") (System/exit 1))
+             (let [r (shell {:continue true} gh "run" "watch" id "--repo" repo "--exit-status")]
+               (if (zero? (:exit r))
+                 (println "keep-alive passed")
+                 (do (println "keep-alive FAILED. The failing step's log:")
+                     (shell {:continue true} gh "run" "view" id "--repo" repo "--log-failed")
+                     (println "Check project status failing = bad SUPABASE_ACCESS_TOKEN; Ping the guestbook table failing = bad SUPABASE_ANON_KEY")
+                     (System/exit 1))))))}
+
+  keepalive:status
+  {:doc "Read-only: the last keep-alive runs and which secrets are set (names only, never values)"
+   :task (let [gh (or (System/getenv "A11N_GH") "gh")
+               repo "burinc/a11n-dot-net"]
+           (println "== last runs")
+           (shell {:continue true} gh "run" "list" "--repo" repo "--workflow" "supabase-revive.yml" "--limit" "5")
+           (println "== secrets")
+           (shell {:continue true} gh "secret" "list" "--repo" repo))}}}

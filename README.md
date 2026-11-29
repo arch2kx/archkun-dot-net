@@ -197,6 +197,10 @@ bb tls         get the Let's Encrypt certificate (DNS must resolve first)
 bb keys:add    add keys/*.pub to the server (append-only, never removes)
 bb keys:remove keys/<name>.pub   take one key off the server (then git rm the file)
 bb ssh         open a shell on the box
+
+bb keepalive:setup    give the Supabase keep-alive workflow its GitHub secrets
+bb keepalive:run      run the keep-alive on GitHub now and wait for the result
+bb keepalive:status   read-only: last keep-alive runs and which secrets are set
 ```
 
 The tasks use the `a11n` ssh alias. To aim them somewhere else, set
