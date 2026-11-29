@@ -115,8 +115,7 @@ What the output tells you:
   The third line is the one that counts, since it's worked out from the private key itself.
 - If the third line is a different `SHA256:`, you have a different key. That's fine: put your
   `.pub` file in `keys/` (named `<github-handle>-<what>.pub`), and someone who can already log in
-  runs `bb keys:add`. The server also trusts `SHA256:0XxcDnUnBC0yjo7puPJA1/jS52752P9f37146nz6xyQ`
-  (`keys/arch2kx-a11n-max.pub`).
+  runs `bb keys:add`.
 - If the third command says "incorrect passphrase" or "invalid format", the private key got
   damaged when it was copied. Copy the file again rather than pasting its text.
 - In the `ssh -v` output, look for `Offering public key: ... id_ed25519_max` followed by
@@ -171,6 +170,7 @@ bb provision   install nginx + certbot, firewall rules, nginx site (safe to re-r
 bb deploy      publish site/ to the server
 bb tls         get the Let's Encrypt certificate (DNS must resolve first)
 bb keys:add    add keys/*.pub to the server (append-only, never removes)
+bb keys:remove keys/<name>.pub   take one key off the server (then git rm the file)
 bb ssh         open a shell on the box
 ```
 

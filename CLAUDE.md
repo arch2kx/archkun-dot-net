@@ -36,6 +36,7 @@ bb deploy      # copy site/ to the server; live immediately
 bb provision   # install/repair nginx, certbot, firewall, nginx site (safe to re-run)
 bb tls         # (re)issue the Let's Encrypt certificate
 bb keys:add    # add keys/*.pub to root's authorized_keys (append-only)
+bb keys:remove keys/<name>.pub  # take one key off (backup kept; refuses the last key). Ask first
 bb ssh         # shell on the server as root
 ```
 

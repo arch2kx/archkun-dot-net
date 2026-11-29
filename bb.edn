@@ -27,6 +27,7 @@
                              "  bb deploy      copy site/ to /var/www/a11n.net and reload nginx"
                              "  bb tls         Let's Encrypt cert for a11n.net + www (DNS must resolve first)"
                              "  bb keys:add    add keys/*.pub to the server's authorized_keys (append-only)"
+                             "  bb keys:remove keys/<name>.pub   take one key off the server (keeps a backup)"
                              "  bb ssh         open a root shell on the box"
                              ""
                              (str "target: " target (when key-file (str " (key " key-file ")")))]))}
@@ -98,6 +99,24 @@
                              " else echo '" k "' >> /root/.ssh/authorized_keys && echo 'added: " f "'; fi"))
                (println "   " fp)))
            (remote! "ssh-keygen -lf /root/.ssh/authorized_keys"))}
+
+  keys:remove
+  {:doc "Remove one key from root's authorized_keys. Usage: bb keys:remove keys/<name>.pub (then git rm that file). Keeps a backup, refuses to remove the last key."
+   :task (let [f (first (remove (fn [a] (= a "--")) *command-line-args*))]
+           (when (or (nil? f) (not (fs/exists? f)))
+             (println "usage: bb keys:remove keys/<name>.pub") (System/exit 1))
+           (let [body (second (str/split (str/trim (slurp f)) (re-pattern " ")))]
+             (when-not (and body (re-matches (re-pattern "[A-Za-z0-9+/=]{40,}") body))
+               (println "not a public key:" f) (System/exit 1))
+             (remote! (str "set -e; A=/root/.ssh/authorized_keys; before=$(grep -c . $A);"
+                           " grep -qF '" body "' $A || { echo 'not on the server: " f "'; exit 0; };"
+                           " [ \"$(grep -vcF '" body "' $A)\" -ge 1 ] || { echo 'refusing: it is the last key'; exit 1; };"
+                           " cp -p $A $A.bak-$(date +%Y%m%d-%H%M%S);"
+                           " grep -vF '" body "' $A > $A.new; chmod 600 $A.new; mv $A.new $A;"
+                           " after=$(grep -c . $A); echo \"removed: " f " ($before -> $after keys)\";"
+                           " [ $after -eq $((before - 1)) ]"))
+             (remote! "ssh-keygen -lf /root/.ssh/authorized_keys")
+             (println (str "now: git rm " f " so bb keys:add doesn't put it back"))))}
 
   ssh
   {:doc "Open a root shell on the box"
