@@ -99,26 +99,43 @@ error, and the form answers "Please complete the captcha."
 
 ### 3. Keep-alive: stop Supabase pausing the project
 
-Supabase's free plan pauses a project nobody has used for about a week. The old repo has a GitHub
-Actions workflow, `.github/workflows/supabase-revive.yml` (copy in
-`reference/arch2kx-site/.github/workflows/`), that runs every second day. It wakes the project up
-if it's paused, then reads one guestbook row so it counts as used.
+Supabase's free plan pauses a project nobody has used for about a week.
+`.github/workflows/supabase-revive.yml` runs on GitHub Actions at 03:17 UTC on odd-numbered days
+of the month (`17 3 */2 * *`, so roughly every second day). It wakes the project up if it's
+paused, then reads one guestbook row so the project counts as used.
 
-It still runs from `arch2kx/arch2kx-site`. Archiving or deleting that repo stops it, and a few days
-later the guestbook goes dark. To move it here (`burinc/a11n-dot-net`):
+It used to run from `arch2kx/arch2kx-site`, which ran it successfully every second day up to
+2026-11-27. That repo was archived around then, and GitHub doesn't run workflows in an archived
+repo, so the 2026-11-29 run never happened. On 2026-11-29 the file was copied here unchanged.
 
-1. Copy the file: `mkdir -p .github/workflows && cp reference/arch2kx-site/.github/workflows/supabase-revive.yml .github/workflows/`
-2. Give this repo the two secrets it reads. `gh secret set` asks for the value, so it never lands
-   in your shell history:
-   ```sh
-   gh secret set SUPABASE_ACCESS_TOKEN --repo burinc/a11n-dot-net   # a Supabase personal access token
-   gh secret set SUPABASE_ANON_KEY --repo burinc/a11n-dot-net       # the same anon key as in guestbook.js
-   ```
-3. Commit, push, then start it once by hand to check it:
-   `gh workflow run supabase-revive.yml --repo burinc/a11n-dot-net`, and
-   `gh run list --repo burinc/a11n-dot-net --limit 1` a minute later.
-4. Turn the old one off so they don't both run: in `arch2kx/arch2kx-site` on GitHub, Actions,
-   the workflow, then "Disable workflow".
+It reads two repo secrets:
+
+| Secret | What it is | Where to get it |
+|---|---|---|
+| `SUPABASE_ACCESS_TOKEN` | A Supabase personal access token. It can manage the project, so treat it like a password | Supabase dashboard, your account (top right), Access Tokens, then Generate new token. Name it something like `a11n-dot-net keep-alive` |
+| `SUPABASE_ANON_KEY` | The public anon key. It's the same one that's in `site/js/guestbook.js` | Copy it from that file |
+
+Set them from the repo folder. `gh secret set` asks you to paste the value, and it never shows
+up on screen or in your shell history. GitHub stores it encrypted, and nobody can read it back,
+including you:
+
+```sh
+gh secret set SUPABASE_ACCESS_TOKEN --repo burinc/a11n-dot-net
+gh secret set SUPABASE_ANON_KEY --repo burinc/a11n-dot-net
+gh secret list --repo burinc/a11n-dot-net        # names and dates only, never values
+```
+
+Then run it once by hand rather than waiting for the schedule, and check it went green:
+
+```sh
+gh workflow run supabase-revive.yml --repo burinc/a11n-dot-net
+gh run list --repo burinc/a11n-dot-net --workflow supabase-revive.yml --limit 1
+gh run view --repo burinc/a11n-dot-net --log-failed     # only if it failed: shows which step
+```
+
+If "Check project status" fails, the access token is wrong or expired. If "Ping the guestbook
+table" fails, it's the anon key. A Supabase token can be given an expiry date, so if the
+workflow starts failing months from now, make a new token and set it again.
 
 ### 4. Prove it
 

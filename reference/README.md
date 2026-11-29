@@ -15,4 +15,5 @@ It's here to look things up in. Nothing in it is deployed, and edits belong in `
 | `scripts/preload-images.mjs` | `scripts/` | reads and writes `site/index.html` |
 | `supabase/` | `supabase/` | `ALLOWED_ORIGINS` fallback adds `https://a11n.net` and `https://www.a11n.net` |
 | `LICENSE` (AGPL-3.0) | repo root | none |
-| `.nojekyll`, `mockup/`, `.impeccable/`, `.github/workflows/supabase-revive.yml`, `README.md` | stay here only | not needed to serve the site |
+| `.github/workflows/supabase-revive.yml` | `.github/workflows/` | none |
+| `.nojekyll`, `mockup/`, `.impeccable/`, `README.md` | stay here only | not needed to serve the site |

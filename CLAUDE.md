@@ -32,6 +32,7 @@ this laptop out the first time. Never print a private key.
 | `docs/` | `migration-from-cloudflare.md` (what moved and why), `guestbook.md` (Supabase + hCaptcha setup), `releasing.md` (tags, GitHub Releases, repo topics) and `releases/` (each release's notes) |
 | `site/` | The website. `site/index.html` is the home page. Plain HTML, CSS and JS |
 | `site/js/*.ts` | TypeScript sources. `npx tsc` rebuilds the `.js` beside them; commit both. `bb deploy` skips `.ts` and `.map` |
+| `.github/workflows/supabase-revive.yml` | Supabase keep-alive on GitHub Actions. Needs repo secrets `SUPABASE_ACCESS_TOKEN` and `SUPABASE_ANON_KEY`; never print or ask for the token's value |
 | `supabase/` | Guestbook backend (table rules + `guestbook-sign` function) hosted on Supabase, not on the droplet |
 | `reference/arch2kx-site/` | Frozen copy of the old Cloudflare Pages repo (commit `8d85486`). Read it, never edit or deploy it |
 | `config/nginx/a11n.net.conf` | nginx config that serves `site/` |

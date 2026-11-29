@@ -30,7 +30,8 @@ From the snapshot, the working copies went here:
 | `scripts/preload-images.mjs` | `scripts/` | reads and writes `site/index.html` |
 | `supabase/` | `supabase/` | new domains in the `ALLOWED_ORIGINS` fallback |
 | `LICENSE` (AGPL-3.0) | repo root | no, it covers the whole repo now |
-| `.nojekyll`, `mockup/`, `.impeccable/`, `.github/`, `README.md` | only in `reference/` | not needed to serve the site |
+| `.github/workflows/supabase-revive.yml` | `.github/workflows/` | no, moved on 2026-11-29 after the old repo was archived |
+| `.nojekyll`, `mockup/`, `.impeccable/`, `README.md` | only in `reference/` | not needed to serve the site |
 
 ## What had to change, and why
 

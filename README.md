@@ -20,6 +20,7 @@ checklist, and [docs/](docs/) explains each step.
 | `site/js/*.ts` | TypeScript sources for the scripts. `npx tsc` rebuilds the `.js` next to them; only the `.js` is deployed |
 | `package.json`, `tsconfig.json` | The TypeScript compiler setup (`npm install` once, then `npx tsc`) |
 | `scripts/preload-images.mjs` | `npm run preload` writes image preload tags into `site/index.html` |
+| `.github/workflows/supabase-revive.yml` | Runs every second day on GitHub to stop Supabase pausing the guestbook's project |
 | `supabase/` | The guestbook's database rules and its `guestbook-sign` function, which run on Supabase, not on our server |
 | `reference/arch2kx-site/` | Untouched copy of the old Cloudflare Pages repo, kept for reference. Not deployed |
 | `config/nginx/a11n.net.conf` | The nginx config that serves `site/` |
