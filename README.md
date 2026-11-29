@@ -14,6 +14,7 @@ scratch and nobody has to remember what they typed into it.
 | `site/` | The website. `site/index.html` is the page you see at a11n.net |
 | `config/nginx/a11n.net.conf` | The nginx config that serves `site/` |
 | `bb.edn` | The tasks that set up the server and publish the site |
+| `keys/` | Public ssh keys (`.pub` only) that `bb keys:add` puts on the server |
 | `CLAUDE.md`, `AGENTS.md` | Guide for coding agents such as Claude Code: how the project works and the rules for the server |
 
 ## The server
@@ -112,8 +113,10 @@ What the output tells you:
   `13:47:81:86:9e:ee:b7:19:83:1c:5b:9b:ec:70:bc:54`, so don't compare those two against each other.)
 - If the second line differs from the third, the `.pub` file doesn't belong to your private key.
   The third line is the one that counts, since it's worked out from the private key itself.
-- If the third line is a different `SHA256:`, you have a different key. Send the owner your `.pub`
-  file and they'll add it to the server.
+- If the third line is a different `SHA256:`, you have a different key. That's fine: put your
+  `.pub` file in `keys/` (named `<github-handle>-<what>.pub`), and someone who can already log in
+  runs `bb keys:add`. The server also trusts `SHA256:0XxcDnUnBC0yjo7puPJA1/jS52752P9f37146nz6xyQ`
+  (`keys/arch2kx-a11n-max.pub`).
 - If the third command says "incorrect passphrase" or "invalid format", the private key got
   damaged when it was copied. Copy the file again rather than pasting its text.
 - In the `ssh -v` output, look for `Offering public key: ... id_ed25519_max` followed by
@@ -167,6 +170,7 @@ bb status      read-only: nginx, firewall, certificate, what http(s) answers
 bb provision   install nginx + certbot, firewall rules, nginx site (safe to re-run)
 bb deploy      publish site/ to the server
 bb tls         get the Let's Encrypt certificate (DNS must resolve first)
+bb keys:add    add keys/*.pub to the server (append-only, never removes)
 bb ssh         open a shell on the box
 ```
 

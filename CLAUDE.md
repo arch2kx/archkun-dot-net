@@ -35,6 +35,7 @@ bb status      # read-only health check: nginx, firewall, certificate, http/http
 bb deploy      # copy site/ to the server; live immediately
 bb provision   # install/repair nginx, certbot, firewall, nginx site (safe to re-run)
 bb tls         # (re)issue the Let's Encrypt certificate
+bb keys:add    # add keys/*.pub to root's authorized_keys (append-only)
 bb ssh         # shell on the server as root
 ```
 
@@ -59,7 +60,8 @@ about it.
   the server by hand is lost when the server is rebuilt, and nobody remembers what it was.
 - **Ask before anything you can't undo**: deleting files on the server, `apt remove`,
   rebooting, editing firewall rules, or anything with `rm -rf`.
-- **Never touch `/root/.ssh/authorized_keys` or the ufw `OpenSSH` rule.** Getting either wrong
+- **Never edit `/root/.ssh/authorized_keys` by hand, and never touch the ufw `OpenSSH` rule.** New
+  keys go in `keys/` as a `.pub` file and on via `bb keys:add`, which only appends. Getting either wrong
   locks everyone out of the server, and the only fix is the DigitalOcean web console.
 - **Don't hand-edit `/etc/nginx/sites-available/a11n.net` on the server.** Change
   `config/nginx/a11n.net.conf` here and run `bb provision`, which also puts the https part back.

@@ -1,6 +1,7 @@
 {:paths []
  :tasks
  {:requires ([babashka.process :refer [shell sh]]
+             [babashka.fs :as fs]
              [clojure.string :as str])
   :init
   (do
@@ -25,6 +26,7 @@
                              "  bb provision   apt nginx + certbot, ufw, install the nginx site (idempotent)"
                              "  bb deploy      copy site/ to /var/www/a11n.net and reload nginx"
                              "  bb tls         Let's Encrypt cert for a11n.net + www (DNS must resolve first)"
+                             "  bb keys:add    add keys/*.pub to the server's authorized_keys (append-only)"
                              "  bb ssh         open a root shell on the box"
                              ""
                              (str "target: " target (when key-file (str " (key " key-file ")")))]))}
@@ -78,6 +80,24 @@
            (remote! (str "certbot --nginx -n --agree-tos --register-unsafely-without-email --redirect "
                          (str/join " " (map (fn [d] (str "-d " d)) domains))))
            (remote! "systemctl list-timers certbot.timer --no-pager | head -3"))}
+
+  keys:add
+  {:doc "Append every keys/*.pub to root's authorized_keys if it isn't there yet. Never removes a key."
+   :task (let [files (sort (map str (fs/glob "keys" "*.pub")))]
+           (when (empty? files) (println "no keys/*.pub files") (System/exit 1))
+           (doseq [f files]
+             (let [k (str/trim (slurp f))
+                   fp (str/trim (:out (sh "ssh-keygen" "-lf" f)))]
+               (when-not (re-matches (re-pattern "ssh-(ed25519|rsa) [A-Za-z0-9+/=]+( .*)?") k)
+                 (println "not a public key, skipping:" f)
+                 (System/exit 1))
+               (remote! (str "mkdir -p /root/.ssh && chmod 700 /root/.ssh && touch /root/.ssh/authorized_keys"
+                             " && chmod 600 /root/.ssh/authorized_keys"
+                             " && if grep -qF '" (second (str/split k (re-pattern " "))) "' /root/.ssh/authorized_keys;"
+                             " then echo 'already there: " f "';"
+                             " else echo '" k "' >> /root/.ssh/authorized_keys && echo 'added: " f "'; fi"))
+               (println "   " fp)))
+           (remote! "ssh-keygen -lf /root/.ssh/authorized_keys"))}
 
   ssh
   {:doc "Open a root shell on the box"
