@@ -1,9 +1,9 @@
 # a11n-dot-net
 
-The website and server behind [a11n.net](https://a11n.net). Right now it's a "coming soon"
-page, and the plan is to turn it into whatever we want to build next.
+The website and server behind [a11n.net](https://a11n.net). It's arch2kx's personal site,
+moved here from Cloudflare Pages (`arch2kx.pages.dev`) in November 2026.
 
-The page is plain HTML served by nginx on a small DigitalOcean droplet in Sydney. Everything
+The site is plain HTML, CSS and JavaScript served by nginx on a small DigitalOcean droplet in Sydney. Everything
 that changes the server lives in this repo as a `bb` task, so the server can be rebuilt from
 scratch and nobody has to remember what they typed into it.
 
@@ -12,6 +12,11 @@ scratch and nobody has to remember what they typed into it.
 | Path | What it is |
 |---|---|
 | `site/` | The website. `site/index.html` is the page you see at a11n.net |
+| `site/js/*.ts` | TypeScript sources for the scripts. `npx tsc` rebuilds the `.js` next to them; only the `.js` is deployed |
+| `package.json`, `tsconfig.json` | The TypeScript compiler setup (`npm install` once, then `npx tsc`) |
+| `scripts/preload-images.mjs` | `npm run preload` writes image preload tags into `site/index.html` |
+| `supabase/` | The guestbook's database rules and its `guestbook-sign` function, which run on Supabase, not on our server |
+| `reference/arch2kx-site/` | Untouched copy of the old Cloudflare Pages repo, kept for reference. Not deployed |
 | `config/nginx/a11n.net.conf` | The nginx config that serves `site/` |
 | `bb.edn` | The tasks that set up the server and publish the site |
 | `keys/` | Public ssh keys (`.pub` only) that `bb keys:add` puts on the server |
@@ -164,8 +169,11 @@ prompt is "run bb status and explain what each line means".
 
 ## Changing the website
 
-1. Edit `site/index.html` (or add more files to `site/`).
-2. Open the file in your browser to check it looks right.
+1. Edit files in `site/`. If you change a `.ts` file in `site/js/`, run `npx tsc` to rebuild
+   its `.js`, and commit both.
+2. Check it in a browser. Run `python3 -m http.server 0 -d site`. The `0` means "pick any free
+   port", and it prints the one it chose. Open that address. Opening `site/index.html` straight
+   from disk breaks the links that start with `/`.
 3. Run `bb deploy`. It copies `site/` to the server, and the change is live straight away.
 4. Commit and push, so the repo always matches what's on the server.
 

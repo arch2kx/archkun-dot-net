@@ -5,3 +5,9 @@
 id_*
 .DS_Store
 .cpcache/
+
+# TypeScript: npm install puts tools here, tsc writes these next to the .js
+node_modules/
+*.js.map
+*.d.ts
+*.d.ts.map

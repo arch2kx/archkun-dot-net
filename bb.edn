@@ -58,7 +58,11 @@
 
   deploy
   {:doc "Copy site/ to /var/www/a11n.net and reload nginx"
-   :task (do (apply shell "rsync" "-az" "--delete" "-e" (str/join " " (cons "ssh" ssh-opts))
+   ;; The .ts sources sit next to the .js in site/js but browsers only load the .js.
+   ;; tsc's extra outputs (.d.ts, .map) are gitignored, so they stay local too.
+   :task (do (apply shell "rsync" "-az" "--delete"
+                    "--exclude=*.ts" "--exclude=*.map" "--exclude=.DS_Store"
+                    "-e" (str/join " " (cons "ssh" ssh-opts))
                     ["site/" (str target ":/var/www/a11n.net/")])
              (remote! "chown -R www-data:www-data /var/www/a11n.net && nginx -t 2>/dev/null && systemctl reload nginx")
              (println "deployed site/ ->" target ":/var/www/a11n.net"))}

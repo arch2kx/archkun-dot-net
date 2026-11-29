@@ -28,7 +28,10 @@ this laptop out the first time. Never print a private key.
 
 | Path | What it is |
 |---|---|
-| `site/` | The website. `site/index.html` is the home page. Plain HTML and CSS, no build step |
+| `site/` | The website. `site/index.html` is the home page. Plain HTML, CSS and JS |
+| `site/js/*.ts` | TypeScript sources. `npx tsc` rebuilds the `.js` beside them; commit both. `bb deploy` skips `.ts` and `.map` |
+| `supabase/` | Guestbook backend (table rules + `guestbook-sign` function) hosted on Supabase, not on the droplet |
+| `reference/arch2kx-site/` | Frozen copy of the old Cloudflare Pages repo (commit `8d85486`). Read it, never edit or deploy it |
 | `config/nginx/a11n.net.conf` | nginx config that serves `site/` |
 | `bb.edn` | [babashka](https://babashka.org) tasks that set up the server and publish the site |
 | `README.md` | Setup for a new laptop (ssh key, `~/.ssh/config`, cloning) |
@@ -55,7 +58,8 @@ If `ssh a11n` doesn't work, fix that first; nothing else will work without it.
 ## The everyday loop
 
 1. Edit files in `site/`.
-2. Open `site/index.html` in a browser to check it (`open site/index.html` on a Mac).
+2. Check it with `python3 -m http.server 0 -d site` (prints the port it picked). Opening the file
+   straight from disk breaks the `/`-rooted links.
 3. `bb deploy`, then reload https://a11n.net.
 4. `git add <files>` by name, `git commit`, `git push`.
 
@@ -91,6 +95,13 @@ about it.
 
 ## Things that will trip you up
 
+- **`/about`, `/projects`, `/fun-stuff` and `/guestbook` aren't files.** `site/js/theme.js` routes them
+  in the browser, and the nginx `try_files ... /index.html` fallback serves the home page for any
+  path that isn't a file. Removing that fallback breaks those links. It's the nginx version of
+  the old Cloudflare `_redirects` rule.
+- **The guestbook depends on two outside services.** Its Supabase function only accepts origins in
+  its `ALLOWED_ORIGINS` secret, and hCaptcha only works on domains listed for its sitekey. Both
+  are set in those services' dashboards by the site owner, not in this repo.
 - **A browser still shows the old page after `bb deploy`.** It's the browser cache. Hard-reload
   (Cmd+Shift+R or Ctrl+Shift+R).
 - **`Permission denied (publickey)`.** ssh isn't offering the right key. The `a11n` host block
