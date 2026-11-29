@@ -14,16 +14,11 @@ roughly in this order. Tick each one off here when it's done, and commit the cha
       Needs the hCaptcha account owner.
 - [x] **Sign the guestbook once** on https://a11n.net/guestbook to prove both of the above:
       [docs/guestbook.md, step 4](docs/guestbook.md#4-prove-it).
-- [ ] **Finish moving the Supabase keep-alive.** The old repo is archived, so its workflow stopped
-      after 2026-11-27. The workflow is now in this repo's `.github/workflows/`, but it can't run
-      until its two secrets are set, and then it needs one run by hand to prove it:
-      [docs/keep-alive-setup.md](docs/keep-alive-setup.md) (`bb keepalive:setup`, then
-      `bb keepalive:run`). `SUPABASE_ANON_KEY` was set on 2026-11-29. The access token is still
-      to do.
-      Do this before 2026-12-04 or so, about a week after the last successful run, or Supabase
-      may pause the project.
-- [ ] **Point the old address at the new one.** Once the guestbook works here, make
-      `arch2kx.pages.dev` redirect to a11n.net:
+- [x] **Finish moving the Supabase keep-alive.** Both secrets set on 2026-11-29 and a run by hand
+      passed that day. `bb keepalive:status` shows the latest runs:
+      [docs/keep-alive-setup.md](docs/keep-alive-setup.md).
+- [ ] **Point the old address at the new one.** The guestbook works on a11n.net (signed
+      2026-11-30), so make `arch2kx.pages.dev` redirect to a11n.net:
       [docs/migration-from-cloudflare.md](docs/migration-from-cloudflare.md#retiring-arch2kxpagesdev).
       Then drop `https://arch2kx.pages.dev` from `ALLOWED_ORIGINS`.
 - [x] **Pick a license for this repo.** AGPL-3.0, the same as the old site. `LICENSE` at the root

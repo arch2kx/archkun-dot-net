@@ -35,8 +35,14 @@ The code: `site/js/guestbook.ts` (browser), `supabase/functions/guestbook-sign/i
 
 ## Where it stands
 
-On 2026-11-29 reading worked from a11n.net, but signing didn't, because the function still only
-accepted the old address. You can see that yourself. This asks the function whether a page on a
+Working since 2026-11-30: reading and signing both work on a11n.net.
+
+Two things were broken after the move. On 2026-11-29 the function still only accepted the old
+address (fixed with step 1). After that, signing failed with `sitekey-secret-mismatch`: the
+`HCAPTCHA_SECRET` in Supabase came from a different hCaptcha account than the one that owns the
+sitekey (fixed with step 2).
+
+To see which sites the function accepts, run this check. This asks the function whether a page on a
 given site may call it, the same question a browser asks before signing. It sends no entry.
 
 ```sh
@@ -47,7 +53,7 @@ for o in https://a11n.net https://www.a11n.net https://arch2kx.pages.dev; do
 done
 ```
 
-What it printed then:
+What it printed on 2026-11-29, before the fix:
 
 ```
 204 allow-origin=  https://a11n.net
@@ -94,6 +100,12 @@ hCaptcha only shows its widget on domains listed for the sitekey
 `5722ae92-a69a-44a0-9130-d47eac60fcf6`. In the hCaptcha dashboard, open that site's settings and
 add `a11n.net` and `www.a11n.net` next to `arch2kx.pages.dev`.
 
+The function's `HCAPTCHA_SECRET` secret in Supabase must come from **the same hCaptcha account**
+that has this sitekey under Sites (account menu, then Settings, then Secrets). A secret from any
+other account is still a valid secret, so nothing looks wrong until someone signs, and then
+hCaptcha answers `sitekey-secret-mismatch`. `HCAPTCHA_SITEKEY` in Supabase must be the sitekey
+above, or left unset.
+
 If this is missing, the captcha box on https://a11n.net/guestbook stays empty or shows a domain
 error, and the form answers "Please complete the captcha."
 
@@ -120,13 +132,18 @@ bb keepalive:status    # read-only: last runs and which secrets are set
 ### 4. Prove it
 
 Open https://a11n.net/guestbook, sign it, and check the entry shows up. Then reload to see it come
-back from the database. If it fails, the browser's developer tools (Network tab) show which step:
+back from the database. If it fails, the form only says "Something went wrong", whatever the
+cause. The browser's developer tools show the real reason: Network tab, the red `guestbook-sign`
+POST row, then its Response tab. A `captcha_failed` reply lists hCaptcha's own reason in `codes`.
 
 | What you see | Likely cause |
 |---|---|
 | Captcha box empty, or a domain error inside it | Step 2 not done |
 | A CORS error for `guestbook-sign` in the Console, and "Something went wrong" on the form | Step 1 not done, or a typo in `ALLOWED_ORIGINS`. The browser blocks the request before sending it, so there's no readable reply |
-| `403` with `{"error":"captcha_failed"}` | Captcha expired; solve it again |
+| `403` with `{"error":"forbidden"}` and no `Access-Control-Allow-Origin` header | Step 1 not done for this address |
+| `403` with `"codes":["sitekey-secret-mismatch"]` | `HCAPTCHA_SECRET` is from a different hCaptcha account than the sitekey; see step 2 |
+| `403` with `"codes":["invalid-input-secret"]` | `HCAPTCHA_SECRET` is wrong or was deleted in hCaptcha |
+| `403` with `"codes":["invalid-or-already-seen-response"]` | Captcha expired or used twice; tick it last, then sign straight away |
 | `429`, "The guest book is busy" | The 10-per-minute limit; wait a minute |
 | Entries don't load at all | The Supabase project is paused; see step 3 |
 
