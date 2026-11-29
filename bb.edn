@@ -62,7 +62,15 @@
 
   tls
   {:doc "Get a Let's Encrypt certificate for a11n.net + www.a11n.net and turn on the https redirect"
-   :task (let [unresolved (remove (fn [d] (seq (str/trim (:out (sh "dig" "+short" "A" d))))) domains)]
+   ;; Ask Google DNS over HTTPS, not local dig: some networks intercept port 53,
+   ;; and what matters is whether the public internet (Let's Encrypt) can resolve it.
+   :task (let [resolves? (fn [d]
+                           (str/includes?
+                            (:out (sh {:continue true}
+                                      "env" "-u" "HTTPS_PROXY" "-u" "https_proxy" "-u" "HTTP_PROXY" "-u" "http_proxy"
+                                      "curl" "-sS" "-m" "10" (str "https://dns.google/resolve?name=" d "&type=A")))
+                            "\"Answer\""))
+               unresolved (remove resolves? domains)]
            (when (seq unresolved)
              (println "these don't resolve yet, so Let's Encrypt can't check them:" (str/join ", " unresolved))
              (println "point a11n.net's nameservers at ns1-3.digitalocean.com in Namecheap, wait, then retry")
