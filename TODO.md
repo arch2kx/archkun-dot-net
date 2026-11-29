@@ -9,10 +9,10 @@ roughly in this order. Tick each one off here when it's done, and commit the cha
       sign it yet. Add the new domain to the function's `ALLOWED_ORIGINS` secret:
       [docs/guestbook.md, step 1](docs/guestbook.md#1-supabase-allow-the-new-domain).
       Needs the Supabase account owner.
-- [ ] **Let the captcha load on a11n.net (hCaptcha).** Add the domain to the sitekey:
+- [x] **Let the captcha load on a11n.net (hCaptcha).** Add the domain to the sitekey:
       [docs/guestbook.md, step 2](docs/guestbook.md#2-hcaptcha-allow-the-new-domain).
       Needs the hCaptcha account owner.
-- [ ] **Sign the guestbook once** on https://a11n.net/guestbook to prove both of the above:
+- [x] **Sign the guestbook once** on https://a11n.net/guestbook to prove both of the above:
       [docs/guestbook.md, step 4](docs/guestbook.md#4-prove-it).
 - [ ] **Finish moving the Supabase keep-alive.** The old repo is archived, so its workflow stopped
       after 2026-11-27. The workflow is now in this repo's `.github/workflows/`, but it can't run
