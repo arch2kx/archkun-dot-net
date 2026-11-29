@@ -26,7 +26,7 @@ function json(status: number, body: unknown, origin: string | null): Response {
   });
 }
 
-async function verifyCaptcha(token: string, ip: string | null): Promise<boolean> {
+async function verifyCaptcha(token: string, ip: string | null): Promise<string[]> {
   const params = new URLSearchParams({ secret: HCAPTCHA_SECRET, response: token });
   if (HCAPTCHA_SITEKEY !== '') params.set('sitekey', HCAPTCHA_SITEKEY);
   if (ip !== null) params.set('remoteip', ip);
@@ -36,9 +36,13 @@ async function verifyCaptcha(token: string, ip: string | null): Promise<boolean>
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body: params,
   });
-  if (!res.ok) return false;
-  const data = (await res.json()) as { success?: boolean };
-  return data.success === true;
+  if (!res.ok) return [`siteverify-http-${res.status}`];
+  const data = (await res.json()) as { success?: boolean; 'error-codes'?: unknown };
+  if (data.success === true) return [];
+  const codes = Array.isArray(data['error-codes'])
+    ? data['error-codes'].filter((c): c is string => typeof c === 'string').slice(0, 5)
+    : [];
+  return codes.length > 0 ? codes : ['unknown'];
 }
 
 Deno.serve(async (req: Request): Promise<Response> => {
@@ -72,13 +76,13 @@ Deno.serve(async (req: Request): Promise<Response> => {
   if (offset < -720 || offset > 840) return json(400, { error: 'bad_tz_offset' }, origin);
 
   const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? null;
-  let captchaOk = false;
+  let captchaCodes: string[];
   try {
-    captchaOk = await verifyCaptcha(captcha, ip);
+    captchaCodes = await verifyCaptcha(captcha, ip);
   } catch {
     return json(502, { error: 'captcha_unavailable' }, origin);
   }
-  if (!captchaOk) return json(403, { error: 'captcha_failed' }, origin);
+  if (captchaCodes.length > 0) return json(403, { error: 'captcha_failed', codes: captchaCodes }, origin);
 
   let res: Response;
   try {
