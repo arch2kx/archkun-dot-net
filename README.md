@@ -14,6 +14,7 @@ scratch and nobody has to remember what they typed into it.
 | `site/` | The website. `site/index.html` is the page you see at a11n.net |
 | `config/nginx/a11n.net.conf` | The nginx config that serves `site/` |
 | `bb.edn` | The tasks that set up the server and publish the site |
+| `CLAUDE.md`, `AGENTS.md` | Guide for coding agents such as Claude Code: how the project works and the rules for the server |
 
 ## The server
 
@@ -108,6 +109,13 @@ bb status
 ```
 
 It should end with `http://a11n.net/ -> 301` and `https://a11n.net/ -> 200`.
+
+### 5. Working with Claude Code (optional)
+
+If you use [Claude Code](https://claude.com/claude-code), start it from inside the repo folder
+(`cd a11n-dot-net && claude`). It reads `CLAUDE.md` automatically, so it already knows how the
+site is deployed and which server commands to ask about first. A good first prompt is
+"run bb status and explain what each line means".
 
 ## Changing the website
 
