@@ -5,7 +5,7 @@ https://a11n.net on 2026-11-29: pages, privacy policies and images all work. Wha
 roughly in this order. Tick each one off here when it's done, and commit the change.
 
 - [x] **Push the migration commits.** `git push`, so GitHub matches what's on the server.
-- [ ] **Let a11n.net sign the guestbook (Supabase).** Visitors can read the guestbook but can't
+- [x] **Let a11n.net sign the guestbook (Supabase).** Visitors can read the guestbook but can't
       sign it yet. Add the new domain to the function's `ALLOWED_ORIGINS` secret:
       [docs/guestbook.md, step 1](docs/guestbook.md#1-supabase-allow-the-new-domain).
       Needs the Supabase account owner.
