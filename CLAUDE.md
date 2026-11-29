@@ -29,7 +29,7 @@ this laptop out the first time. Never print a private key.
 | Path | What it is |
 |---|---|
 | `TODO.md` | Open setup work from the Cloudflare move. Check it at the start of a session; tick items when done |
-| `docs/` | `migration-from-cloudflare.md` (what moved and why) and `guestbook.md` (Supabase + hCaptcha setup) |
+| `docs/` | `migration-from-cloudflare.md` (what moved and why), `guestbook.md` (Supabase + hCaptcha setup), `releasing.md` (tags, GitHub Releases, repo topics) and `releases/` (each release's notes) |
 | `site/` | The website. `site/index.html` is the home page. Plain HTML, CSS and JS |
 | `site/js/*.ts` | TypeScript sources. `npx tsc` rebuilds the `.js` beside them; commit both. `bb deploy` skips `.ts` and `.map` |
 | `supabase/` | Guestbook backend (table rules + `guestbook-sign` function) hosted on Supabase, not on the droplet |

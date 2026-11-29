@@ -15,7 +15,7 @@ checklist, and [docs/](docs/) explains each step.
 | Path | What it is |
 |---|---|
 | `TODO.md` | Setup still to do, as a checklist. Tick items off as they're done |
-| `docs/` | Longer notes: [the move from Cloudflare](docs/migration-from-cloudflare.md) and [how the guestbook works](docs/guestbook.md) |
+| `docs/` | Longer notes: [the move from Cloudflare](docs/migration-from-cloudflare.md), [how the guestbook works](docs/guestbook.md) and [tagging and releasing a version](docs/releasing.md) |
 | `site/` | The website. `site/index.html` is the page you see at a11n.net |
 | `site/js/*.ts` | TypeScript sources for the scripts. `npx tsc` rebuilds the `.js` next to them; only the `.js` is deployed |
 | `package.json`, `tsconfig.json` | The TypeScript compiler setup (`npm install` once, then `npx tsc`) |
