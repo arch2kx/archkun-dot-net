@@ -1,4 +1,4 @@
-# CLAUDE.md: a11n-dot-net
+# CLAUDE.md: archkun-dot-net
 
 This repo is the website [a11n.net](https://a11n.net) and the small server it runs on. The
 person you're working with is a young developer who is learning. Treat every session as a

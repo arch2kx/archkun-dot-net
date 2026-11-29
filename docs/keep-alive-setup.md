@@ -1,7 +1,7 @@
 # Turning the guestbook keep-alive on
 
 This is a walkthrough for doing it from your own computer, logged in to GitHub as `arch2kx`. It
-takes about five minutes. Run every command from the `a11n-dot-net` folder.
+takes about five minutes. Run every command from the `archkun-dot-net` folder.
 
 ## Why it matters
 
@@ -19,8 +19,8 @@ It's in this repo now. It just needs two secrets before it can log in to Supabas
 ## What you need
 
 - This repo cloned, with `bb` and `gh` working. [SETUP.md](../SETUP.md) steps 4 and 5 check both.
-- `gh` logged in as `arch2kx`. `gh auth status` shows who you are. `arch2kx` is a collaborator on
-  `burinc/a11n-dot-net`, and GitHub lets collaborators set a personal repo's secrets.
+- `gh` logged in as `arch2kx`. `gh auth status` shows who you are. `arch2kx` owns
+  `arch2kx/archkun-dot-net`, so it can set the repo's secrets.
 - Your Supabase login. It has to be the account that owns the project the guestbook uses.
 
 Pull first, so you have the tasks this page uses:
@@ -35,7 +35,7 @@ You should see `keepalive:setup`, `keepalive:run` and `keepalive:status`.
 ## 1. Make a Supabase access token
 
 1. Go to https://supabase.com/dashboard/account/tokens and log in.
-2. Click "Generate new token". Name it `a11n-dot-net keep-alive` so you know later what it's for.
+2. Click "Generate new token". Name it `archkun-dot-net keep-alive` so you know later what it's for.
 3. Copy the token. Supabase only shows it once, so keep the page open until step 2 is done.
 
 The token can do anything your Supabase account can, so treat it like a password. Don't paste it
@@ -92,9 +92,9 @@ When it's done, tick the keep-alive item in [TODO.md](../TODO.md) and commit tha
 
 ## Using a different gh
 
-The tasks run plain `gh`. To use another program instead, such as the owner's `gh-burinc`
-wrapper, set `A11N_GH`:
+The tasks run plain `gh`. To use another program instead, such as a wrapper script that logs in
+as a different account, set `A11N_GH`:
 
 ```sh
-A11N_GH=~/dev/b12n-scripts/bin/github/gh-burinc bb keepalive:status
+A11N_GH=/path/to/your-gh-wrapper bb keepalive:status
 ```

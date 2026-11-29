@@ -6,12 +6,9 @@ checked with gh 2.49.2.
 
 ## Which GitHub account
 
-`burinc/a11n-dot-net` is private, so `gh` has to be logged in as an account that can see it.
-`gh auth status` shows which account is active. If a command answers `Not Found (HTTP 404)` for
-a repo you know exists, it's almost always the wrong account, not a missing repo.
-
-On the owner's laptop, `~/dev/b12n-scripts/bin/github/gh-burinc` runs `gh` as the `burinc`
-account. Use it in place of `gh` for every command below.
+Creating releases and editing the repo page needs `gh` logged in as an account that can push to
+`arch2kx/archkun-dot-net`. `gh auth status` shows which account is active. If a command answers
+`Not Found (HTTP 404)` or `403`, it's almost always the wrong account, not a missing repo.
 
 ## What's there now
 
@@ -20,8 +17,8 @@ account. Use it in place of `gh` for every command below.
 | Description | arch2kx's personal site at a11n.net, moved from Cloudflare Pages. Static HTML/CSS/TS on nginx, DigitalOcean droplet managed with babashka tasks |
 | Homepage | https://a11n.net |
 | Topics | `babashka` `blue-archive` `digitalocean` `hcaptcha` `lets-encrypt` `nginx` `personal-website` `static-site` `supabase` `typescript` |
-| Latest release | [v1.1.0](https://github.com/burinc/a11n-dot-net/releases/tag/v1.1.0), "v1.1.0: the guestbook keep-alive moves here", on commit `7a1a4a1` (2026-11-29) |
-| Earlier | [v1.0.0](https://github.com/burinc/a11n-dot-net/releases/tag/v1.0.0), "v1.0.0: the site moves to a11n.net", on commit `e9b4085` (2026-11-29) |
+| Latest release | [v1.1.0](https://github.com/arch2kx/archkun-dot-net/releases/tag/v1.1.0), "v1.1.0: the guestbook keep-alive moves here", on commit `7a1a4a1` (2026-11-29) |
+| Earlier | [v1.0.0](https://github.com/arch2kx/archkun-dot-net/releases/tag/v1.0.0), "v1.0.0: the site moves to a11n.net", on commit `e9b4085` (2026-11-29) |
 
 ## Choosing a version number
 
@@ -69,7 +66,7 @@ the tags GitHub has.
 isn't on GitHub yet, instead of quietly making a new tag on whatever `main` is:
 
 ```sh
-gh release create v1.1.0 --repo burinc/a11n-dot-net --verify-tag \
+gh release create v1.1.0 --repo arch2kx/archkun-dot-net --verify-tag \
   --title "v1.1.0: guestbook signing works on a11n.net" \
   --notes-file docs/releases/v1.1.0.md
 ```
@@ -77,7 +74,7 @@ gh release create v1.1.0 --repo burinc/a11n-dot-net --verify-tag \
 Or let GitHub write the notes from your commit messages, then tidy them on the website:
 
 ```sh
-gh release create v1.1.0 --repo burinc/a11n-dot-net --verify-tag --generate-notes
+gh release create v1.1.0 --repo arch2kx/archkun-dot-net --verify-tag --generate-notes
 ```
 
 Add `--draft` to either one to save it without publishing, so you can check how it looks first.
@@ -86,8 +83,8 @@ Add `--draft` to either one to save it without publishing, so you can check how 
 **5. Check it.**
 
 ```sh
-gh release view v1.1.0 --repo burinc/a11n-dot-net --json tagName,name,isDraft,publishedAt
-gh api repos/burinc/a11n-dot-net/releases/latest --jq .tag_name      # should print v1.1.0
+gh release view v1.1.0 --repo arch2kx/archkun-dot-net --json tagName,name,isDraft,publishedAt
+gh api repos/arch2kx/archkun-dot-net/releases/latest --jq .tag_name      # should print v1.1.0
 ```
 
 `gh release view` has no `isLatest` field, and asking for one fails with `Unknown JSON field`.
@@ -99,13 +96,13 @@ nothing to upload.
 ## Fixing mistakes
 
 - **Typo in the notes or title:** fix the file and run
-  `gh release edit v1.1.0 --repo burinc/a11n-dot-net --notes-file docs/releases/v1.1.0.md`, or
+  `gh release edit v1.1.0 --repo arch2kx/archkun-dot-net --notes-file docs/releases/v1.1.0.md`, or
   `--title "..."`. Nothing else changes.
 - **Tagged the wrong commit, and nobody has used the tag yet:** delete the release, then the tag
   on GitHub, then the local one, and start again. Ask before doing this to a tag that's been out
   for a while, because anyone who fetched it keeps the old one.
   ```sh
-  gh release delete v1.1.0 --repo burinc/a11n-dot-net
+  gh release delete v1.1.0 --repo arch2kx/archkun-dot-net
   git push origin --delete v1.1.0
   git tag -d v1.1.0
   ```
@@ -116,17 +113,17 @@ The description, homepage link and topics show on the right of the repo's GitHub
 when the project changes, for example once the site no longer mentions the move:
 
 ```sh
-gh repo edit burinc/a11n-dot-net --description "arch2kx's personal site at a11n.net"
-gh repo edit burinc/a11n-dot-net --homepage "https://a11n.net"
-gh repo edit burinc/a11n-dot-net --add-topic guestbook
-gh repo edit burinc/a11n-dot-net --remove-topic hcaptcha
+gh repo edit arch2kx/archkun-dot-net --description "arch2kx's personal site at a11n.net"
+gh repo edit arch2kx/archkun-dot-net --homepage "https://a11n.net"
+gh repo edit arch2kx/archkun-dot-net --add-topic guestbook
+gh repo edit arch2kx/archkun-dot-net --remove-topic hcaptcha
 ```
 
 Topics are lowercase, with hyphens in place of spaces, and up to 50 characters. You can add or
 remove several at once, separated by commas. To see what's set:
 
 ```sh
-gh repo view burinc/a11n-dot-net --json description,homepageUrl,repositoryTopics \
+gh repo view arch2kx/archkun-dot-net --json description,homepageUrl,repositoryTopics \
   --jq '.description, .homepageUrl, ([.repositoryTopics[].name] | join(" "))'
 ```
 

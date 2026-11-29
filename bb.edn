@@ -6,7 +6,7 @@
   :init
   (do
     ;; Which box to talk to. Defaults to the `a11n` alias in ~/.ssh/config.
-    ;; A11N_SSH=root@168.144.163.76 A11N_SSH_KEY=~/.ssh/id_rsa_burinc works too.
+    ;; A11N_SSH=root@168.144.163.76 A11N_SSH_KEY=~/.ssh/id_ed25519_max works too.
     (def target (or (System/getenv "A11N_SSH") "a11n"))
     (def key-file (System/getenv "A11N_SSH_KEY"))
     (def ssh-opts (concat ["-o" "BatchMode=yes" "-o" "ConnectTimeout=10"]
@@ -20,7 +20,7 @@
   info
   {:doc "Cheatsheet"
    :task (println (str/join "\n"
-                            ["a11n-dot-net: the a11n.net box (DigitalOcean syd1, Ubuntu 24.04, nginx)"
+                            ["archkun-dot-net: the a11n.net box (DigitalOcean syd1, Ubuntu 24.04, nginx)"
                              ""
                              "  bb status      read-only: nginx, ufw, cert, what http(s) answers"
                              "  bb provision   apt nginx + certbot, ufw, install the nginx site (idempotent)"
@@ -131,12 +131,12 @@
    :task (apply shell "ssh" (concat (when key-file ["-o" "IdentitiesOnly=yes" "-i" key-file]) [target]))}
 
   ;; The keep-alive tasks talk to GitHub, not the server. They use `gh`, logged in as any account
-  ;; that can push to the repo. A11N_GH=/path/to/gh-wrapper picks a different gh, e.g. gh-burinc.
+  ;; that can push to the repo. A11N_GH=/path/to/gh-wrapper picks a different gh, such as a wrapper script.
   ;; See docs/keep-alive-setup.md.
   keepalive:setup
   {:doc "Set SUPABASE_ANON_KEY and SUPABASE_ACCESS_TOKEN for the keep-alive workflow. Asks you to paste the token"
    :task (let [gh (or (System/getenv "A11N_GH") "gh")
-               repo "burinc/a11n-dot-net"
+               repo "arch2kx/archkun-dot-net"
                who (str/trim (:out (sh {:continue true} gh "api" "user" "--jq" ".login")))
                push? (= "true" (str/trim (:out (sh {:continue true} gh "api" (str "repos/" repo) "--jq" ".permissions.push"))))
                anon (re-find (re-pattern "eyJ[A-Za-z0-9._-]+") (slurp "site/js/guestbook.js"))]
@@ -161,7 +161,7 @@
   keepalive:run
   {:doc "Start the Supabase keep-alive workflow on GitHub now and wait for it to pass or fail"
    :task (let [gh (or (System/getenv "A11N_GH") "gh")
-               repo "burinc/a11n-dot-net"
+               repo "arch2kx/archkun-dot-net"
                wf "supabase-revive.yml"
                latest (fn [] (str/trim (:out (sh {:continue true} gh "run" "list" "--repo" repo "--workflow" wf
                                                  "--limit" "1" "--json" "databaseId" "--jq" ".[0].databaseId // empty"))))
@@ -186,7 +186,7 @@
   keepalive:status
   {:doc "Read-only: the last keep-alive runs and which secrets are set (names only, never values)"
    :task (let [gh (or (System/getenv "A11N_GH") "gh")
-               repo "burinc/a11n-dot-net"]
+               repo "arch2kx/archkun-dot-net"]
            (println "== last runs")
            (shell {:continue true} gh "run" "list" "--repo" repo "--workflow" "supabase-revive.yml" "--limit" "5")
            (println "== secrets")
