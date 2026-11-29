@@ -97,9 +97,15 @@ Accept the GitHub invite to `burinc/a11n-dot-net` (check your GitHub notificatio
 then:
 
 ```sh
-git clone git@github.com:burinc/a11n-dot-net.git
+git clone https://github.com/burinc/a11n-dot-net.git
 cd a11n-dot-net
 ```
+
+The repo is private, so git asks you to sign in to GitHub. The easiest way is the GitHub CLI:
+`brew install gh`, then `gh auth login` (pick GitHub.com, HTTPS, and "Login with a web
+browser"), then the `git clone` above just works. The `id_ed25519_max` key is only for the
+server; GitHub doesn't know it, so `git@github.com:` URLs won't work unless you add a key of
+your own to your GitHub account.
 
 The tasks need [babashka](https://babashka.org): `brew install borkdude/brew/babashka` on a
 Mac, or see its site for other systems. Then check everything is wired up:
