@@ -55,7 +55,7 @@ chmod 644 ~/.ssh/id_ed25519_max.pub
 Add this to `~/.ssh/config` (create the file if it doesn't exist):
 
 ```
-Host a11n
+Host a11n a11n.net
   HostName a11n.net
   User root
   IdentityFile ~/.ssh/id_ed25519_max
@@ -86,7 +86,7 @@ If it shows anything else, type `no` and tell the owner. You should land at a
 | What you see | What to do |
 |---|---|
 | `Could not resolve hostname a11n.net` | Your network hasn't picked up the DNS yet. Change `HostName` to `168.144.163.76` for now |
-| `Permission denied (publickey)` | Run `ssh -v a11n` and look for `Offering public key: ... id_ed25519_max`. If it's not there, check the `IdentityFile` path |
+| `Permission denied (publickey)` | First check the `Host` line reads `Host a11n a11n.net`: ssh only uses the key when the name you type matches it. Then run `ssh -v a11n` and look for `Offering public key: ... id_ed25519_max`. If it's not there, check the `IdentityFile` path |
 | `UNPROTECTED PRIVATE KEY FILE!` | Run the `chmod 600` line from step 1 |
 | `Too many authentication failures` | Add the `IdentitiesOnly yes` line |
 | `Connection timed out` | Some school or public Wi-Fi blocks ssh. Try another network or a phone hotspot |
