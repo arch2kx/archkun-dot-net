@@ -20,7 +20,8 @@ account. Use it in place of `gh` for every command below.
 | Description | arch2kx's personal site at a11n.net, moved from Cloudflare Pages. Static HTML/CSS/TS on nginx, DigitalOcean droplet managed with babashka tasks |
 | Homepage | https://a11n.net |
 | Topics | `babashka` `blue-archive` `digitalocean` `hcaptcha` `lets-encrypt` `nginx` `personal-website` `static-site` `supabase` `typescript` |
-| Latest release | [v1.0.0](https://github.com/burinc/a11n-dot-net/releases/tag/v1.0.0), "v1.0.0: the site moves to a11n.net", on commit `e9b4085` (2026-11-29) |
+| Latest release | [v1.1.0](https://github.com/burinc/a11n-dot-net/releases/tag/v1.1.0), "v1.1.0: the guestbook keep-alive moves here", on commit `7a1a4a1` (2026-11-29) |
+| Earlier | [v1.0.0](https://github.com/burinc/a11n-dot-net/releases/tag/v1.0.0), "v1.0.0: the site moves to a11n.net", on commit `e9b4085` (2026-11-29) |
 
 ## Choosing a version number
 
